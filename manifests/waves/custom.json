@@ -75,6 +75,14 @@
       "url": "https://github.com/notaz/pcsx_rearmed.git",
       "commit": "d4ffcd0a36bbf2f3693a2899fcb5f78eea508175"
     },
+    "standalone:stella2023-arm64-20261129": {
+      "url": "https://github.com/libretro/stella2023.git",
+      "commit": "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b"
+    },
+    "standalone:stella2023-armhf-20261129": {
+      "url": "https://github.com/libretro/stella2023.git",
+      "commit": "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b"
+    },
     "standalone:vtree-a30": {
       "url": "https://github.com/MustardOS/vtree.git",
       "commit": "560205b6198ac9e0e28975d42fcaee4c28989015"

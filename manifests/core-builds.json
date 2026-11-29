@@ -180,7 +180,8 @@
         "files": {
           "RetroArch/.retroarch/cores64/armgba_libretro.so": "410a6e58a4a4b0cdc4a00f33749d3932105de03295bfd7ad72d9de8cf44b2a51",
           "RetroArch/.retroarch/cores/armgba_libretro.so": "30b00e0b3cfe1ab30992366d13c24ac632dd98f225c2c7c68a6f25a3e162a4b2"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       }
     },
     "armn64": {
@@ -247,7 +248,8 @@
         "files": {
           "RetroArch/.retroarch/cores64/armnes_libretro.so": "eed27fac8c20dfcc0d08495e39d959d10caa0774287b4c8d35b832cc83db0465",
           "RetroArch/.retroarch/cores/armnes_libretro.so": "eae81ee6511424807f86461f4d2a5733329b64cef9b2e599d215d8773126f0a5"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       }
     },
     "armnes_arcade": {
@@ -287,7 +289,8 @@
         "files": {
           "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "e62fcf11ddc6b737d4c71f2d6dd896b6592ee9fc0ee31ec27f20f2d7b9ffcc66",
           "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "04b766e5af07c961b1271dcfb7ca66cfa4f3559ea0bd01cbda2df066759e37cf"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       }
     },
     "atari800": {
@@ -2874,7 +2877,8 @@
         "files": {
           "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": "376c04f938496977554732a98703157b887f1f94c603feddf777172099c036b1",
           "RetroArch/.retroarch/cores/superwhizkid_libretro.so": "3a4dddd8557c817d1c2a58310601ca413b72da36aa1e1f8a8271b6e4e085471a"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       },
       "known_good": {
         "source": {
@@ -3438,7 +3442,8 @@
         "files": {
           "RetroArch/.retroarch/cores64/armsnes_libretro.so": "6d3afffa2049c1e73f729d8173e4f749724e4acd97a76c28ed578ad3a0bf50a1",
           "RetroArch/.retroarch/cores/armsnes_libretro.so": "249aca87b43d9ac657b1a1a8f0f8fb2d178b5579c06c942e0a57030f8b667941"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       }
     }
   }

@@ -9417,7 +9417,8 @@
         "source": "spruceOS ce080a7c7 (ryanmsartor, 2026-11-28, \"update armulators: ... armn64: uhhh whatever the latest commit is\")",
         "files": {
           "cores64/armn64_libretro.so": "a438fbd1d003d1c133c3e172a6375043e6d73f858b9c8ed90e84f65239d17cb9"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309599016 (5c7b859)"
       }
     },
     "fbneo-arm64-20261125": {
@@ -9466,7 +9467,8 @@
         "source": "spruceOS 46845acd1 (SundownerSport, 2026-11-24, \"update fbneo to 1f769447 (v1.0.0.03)\")",
         "files": {
           "cores64/fbneo_libretro.so": "779aefb28b51138b79d5bc9ef9c9bd98b7e4ff037204b35c1b76c3a2843c02fe"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309603818 (5c7b859)"
       }
     },
     "fbneo-armhf-20261125": {
@@ -9516,7 +9518,8 @@
         "source": "spruceOS 46845acd1 (SundownerSport, 2026-11-24, \"update fbneo to 1f769447 (v1.0.0.03)\")",
         "files": {
           "cores/fbneo_libretro.so": "9566b91ee4f57a6f4bc6aa9e3a87ee5e0f6eb35ef16bfd5a6f3176aa064ac32c"
-        }
+        },
+        "note": "matched byte for byte by CE run 46311458315 (43ed6fa)"
       }
     },
     "dsperate-a30-v4.1.0": {
@@ -9535,7 +9538,8 @@
         "source": "spruceOS c32e7f18a (Noxwell, 2026-11-27, \"update DSperate to v4.1.0\")",
         "files": {
           "dsperate.a30": "6fdd0b37a8d5f429d9afba2d6ae3155b2b36c4324af9c5bbeeabf2c576050118"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309614735 (5c7b859)"
       }
     },
     "dsperate-arm64-v4.1.0": {
@@ -9573,7 +9577,8 @@
         "source": "spruceOS c32e7f18a (Noxwell, 2026-11-27, \"update DSperate to v4.1.0\")",
         "files": {
           "dsperate": "edca574f8b7ea3aa63569d32cee81036f0e3c49d6a2a037217eecfd69b317e79"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309621836 (5c7b859); the replayed ccache gave the same preprocessed hits as the run"
       }
     },
     "stella2014-arm64-20261129": {
@@ -9619,7 +9624,8 @@
         "source": "spruceOS 50a85e8cd (ryanmsartor, 2026-11-29, \"Update stella2014 to latest\")",
         "files": {
           "cores64/stella2014_libretro.so": "953b5a082c04ad2dba8f65d331061bd3ab27a45bb58c08bf8c47c57c4c1912bb"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309628307 (5c7b859)"
       }
     },
     "stella2014-armhf-20261129": {
@@ -9665,7 +9671,8 @@
         "source": "spruceOS 50a85e8cd (ryanmsartor, 2026-11-29, \"Update stella2014 to latest\")",
         "files": {
           "cores/stella2014_libretro.so": "4410e4baa068f293785d2f3cd3c6af02ff4c2e3ce747745a13f6c55d6d1eb661"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309635717 (5c7b859)"
       }
     },
     "stella2023-arm64-20261129": {
@@ -9711,7 +9718,8 @@
         "source": "spruceOS 3abddf97b (ryanmsartor, 2026-11-29, \"add stella2023 core as an option for 2600 emulation\")",
         "files": {
           "cores64/stella2023_libretro.so": "69de5d8bec231eccaac6bcb6d4126325bd66335c0889b3d66e7013edecec6a14"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309642611 (5c7b859)"
       }
     },
     "stella2023-armhf-20261129": {
@@ -9757,7 +9765,8 @@
         "source": "spruceOS 3abddf97b (ryanmsartor, 2026-11-29, \"add stella2023 core as an option for 2600 emulation\")",
         "files": {
           "cores/stella2023_libretro.so": "dc7ebcb5ffb254742932e31d1d77a88afcd411c9fb5976559cf0a1cc12e2438a"
-        }
+        },
+        "note": "matched byte for byte by CE run 46309649108 (5c7b859)"
       }
     }
   }

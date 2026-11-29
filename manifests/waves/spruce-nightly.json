@@ -311,11 +311,9 @@
         "DSperate",
         "DSperate-Tate"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "standalone:dsperate-arm64",
-        "standalone:dsperate-arm64-v3.4.0",
-        "standalone:dsperate-arm64-v4.0.1"
+        "standalone:dsperate-arm64-v4.1.0"
       ],
       "families": [
         "AISLPC",
@@ -328,7 +326,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "standalone:dsperate-arm64-v4.1.0",
+        "url": "https://github.com/beebono/DSperate.git",
+        "commit": "53a068572de92e57020af1f58e578a28f3f10627"
+      }
     },
     "Emu/NDS/dsperate.a30": {
       "sha256": "6fdd0b37a8d5f429d9afba2d6ae3155b2b36c4324af9c5bbeeabf2c576050118",
@@ -337,11 +340,9 @@
         "DSperate",
         "DSperate-Tate"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "standalone:dsperate-a30",
-        "standalone:dsperate-a30-v3.4.0",
-        "standalone:dsperate-a30-v4.0.1"
+        "standalone:dsperate-a30-v4.1.0"
       ],
       "families": [
         "AISLPC",
@@ -354,7 +355,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "standalone:dsperate-a30-v4.1.0",
+        "url": "https://github.com/beebono/DSperate.git",
+        "commit": "53a068572de92e57020af1f58e578a28f3f10627"
+      }
     },
     "Emu/OPENBOR/OpenBOR_64_mod": {
       "sha256": "5b35eab30522a06484e550550ccfb008f5e7664768028c6e4dd05f80bfc28da8",
@@ -936,13 +942,17 @@
       "names": [
         "armnes_arcade"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "armnes_arcade",
-        "standalone:armnes_arcade-armhf-20261117"
+        "armnes_arcade"
       ],
       "families": [],
-      "spare": true
+      "spare": true,
+      "pin": {
+        "recipe": "armnes_arcade",
+        "url": "https://github.com/MagnominusGit/armNES.git",
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e"
+      }
     },
     "RetroArch/.retroarch/cores/armnes_libretro.so": {
       "sha256": "eae81ee6511424807f86461f4d2a5733329b64cef9b2e599d215d8773126f0a5",
@@ -950,14 +960,19 @@
       "names": [
         "armnes"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "armnes"
       ],
       "families": [
         "MIYOO_A30",
         "MIYOO_MINI_FAMILY"
-      ]
+      ],
+      "pin": {
+        "recipe": "armnes",
+        "url": "https://github.com/MagnominusGit/armNES.git",
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e"
+      }
     },
     "RetroArch/.retroarch/cores/armsnes_libretro.so": {
       "sha256": "249aca87b43d9ac657b1a1a8f0f8fb2d178b5579c06c942e0a57030f8b667941",
@@ -965,12 +980,17 @@
       "names": [
         "armsnes"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "armsnes"
       ],
       "families": [],
-      "spare": true
+      "spare": true,
+      "pin": {
+        "recipe": "armsnes",
+        "url": "https://github.com/MagnominusGit/armSNES.git",
+        "commit": "a959a55663f75905936e0a492d69c4fe4e4df331"
+      }
     },
     "RetroArch/.retroarch/cores/atari800_libretro.so": {
       "sha256": "da823b2cbf5258e7b92feeab4d87f27a641ef05b8020ef35158fbd8d28955643",
@@ -1180,9 +1200,9 @@
       "names": [
         "fbneo"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "fbneo"
+        "standalone:fbneo-armhf-20261125"
       ],
       "families": [
         "AISLPC",
@@ -1191,7 +1211,12 @@
         "MIYOO_A30",
         "MIYOO_FLIP",
         "MIYOO_MINI_FAMILY"
-      ]
+      ],
+      "pin": {
+        "recipe": "standalone:fbneo-armhf-20261125",
+        "url": "https://github.com/libretro/FBNeo.git",
+        "commit": "1f769447fe0ffee8a983ba7878f036ed6d8a2c06"
+      }
     },
     "RetroArch/.retroarch/cores/fceumm_libretro.so": {
       "sha256": "3d61f1515338ac272a89e49ee7e5474bbce637ec6e4238663267029647ee98c9",
@@ -2366,7 +2391,8 @@
       ],
       "status": "recipe",
       "recipes": [
-        "stella2014"
+        "stella2014",
+        "standalone:stella2014-armhf-20261129"
       ],
       "families": [
         "MIYOO_A30",
@@ -2379,14 +2405,19 @@
       "names": [
         "superwhizkid"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "superwhizkid"
       ],
       "families": [
         "MIYOO_A30",
         "MIYOO_MINI_FAMILY"
-      ]
+      ],
+      "pin": {
+        "recipe": "superwhizkid",
+        "url": "https://github.com/ryanmsartor/superwhizkid.git",
+        "commit": "52231997663ed882441c0452f288f35c04e503d4"
+      }
     },
     "RetroArch/.retroarch/cores/swanstation_libretro.so": {
       "sha256": "f7cb499f80fc63dbe02dbc5a01f19932bb28f247dbd882bac9b6e88bd4a2f6f0",
@@ -2731,11 +2762,9 @@
       "names": [
         "armn64"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "armn64",
-        "standalone:armn64-arm64-20261115",
-        "standalone:armn64-arm64-20261120"
+        "standalone:armn64-arm64-20261129"
       ],
       "families": [
         "AISLPC",
@@ -2746,7 +2775,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "standalone:armn64-arm64-20261129",
+        "url": "https://github.com/MagnominusGit/armN64.git",
+        "commit": "d9b1480992f9e5b6a92c5bc891460628a3448f38"
+      }
     },
     "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": {
       "sha256": "e62fcf11ddc6b737d4c71f2d6dd896b6592ee9fc0ee31ec27f20f2d7b9ffcc66",
@@ -2754,13 +2788,17 @@
       "names": [
         "armnes_arcade"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "armnes_arcade",
-        "standalone:armnes_arcade-arm64-20261117"
+        "armnes_arcade"
       ],
       "families": [],
-      "spare": true
+      "spare": true,
+      "pin": {
+        "recipe": "armnes_arcade",
+        "url": "https://github.com/MagnominusGit/armNES.git",
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e"
+      }
     },
     "RetroArch/.retroarch/cores64/armnes_libretro.so": {
       "sha256": "eed27fac8c20dfcc0d08495e39d959d10caa0774287b4c8d35b832cc83db0465",
@@ -2768,7 +2806,7 @@
       "names": [
         "armnes"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "armnes"
       ],
@@ -2781,7 +2819,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "armnes",
+        "url": "https://github.com/MagnominusGit/armNES.git",
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e"
+      }
     },
     "RetroArch/.retroarch/cores64/armsnes_libretro.so": {
       "sha256": "6d3afffa2049c1e73f729d8173e4f749724e4acd97a76c28ed578ad3a0bf50a1",
@@ -2789,7 +2832,7 @@
       "names": [
         "armsnes"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "armsnes"
       ],
@@ -2802,7 +2845,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "armsnes",
+        "url": "https://github.com/MagnominusGit/armSNES.git",
+        "commit": "a959a55663f75905936e0a492d69c4fe4e4df331"
+      }
     },
     "RetroArch/.retroarch/cores64/atari800_libretro.so": {
       "sha256": "26ba26a525b0a44aa7ea3f716de94635e4d6f646070460d498b313b823a95634",
@@ -3125,10 +3173,9 @@
       "names": [
         "fbneo"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
-        "fbneo",
-        "standalone:fbneo-arm64-20250506"
+        "standalone:fbneo-arm64-20261125"
       ],
       "families": [
         "AISLPC",
@@ -3139,7 +3186,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "standalone:fbneo-arm64-20261125",
+        "url": "https://github.com/libretro/FBNeo.git",
+        "commit": "1f769447fe0ffee8a983ba7878f036ed6d8a2c06"
+      }
     },
     "RetroArch/.retroarch/cores64/fceumm_libretro.so": {
       "sha256": "6431b35e902bf41921a6deddd1529621ff608ba26c55d4d6b98e919b5bc6b68d",
@@ -4629,7 +4681,7 @@
       "names": [
         "superwhizkid"
       ],
-      "status": "recipe",
+      "status": "reproduces",
       "recipes": [
         "superwhizkid"
       ],
@@ -4642,7 +4694,12 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ]
+      ],
+      "pin": {
+        "recipe": "superwhizkid",
+        "url": "https://github.com/ryanmsartor/superwhizkid.git",
+        "commit": "52231997663ed882441c0452f288f35c04e503d4"
+      }
     },
     "RetroArch/.retroarch/cores64/swanstation_libretro.so": {
       "sha256": "b72a1c72254fe0d6be9f6890bad0c7011018ac5dcef0a7897d38809e107a3749",
@@ -4967,26 +5024,15 @@
     },
     "armnes": {
       "files": 2,
-      "status": "not shipped",
-      "differ": {
-        "RetroArch/.retroarch/cores/armnes_libretro.so": "other bytes",
-        "RetroArch/.retroarch/cores64/armnes_libretro.so": "other bytes"
-      }
+      "status": "match"
     },
     "armnes_arcade": {
       "files": 2,
-      "status": "not shipped",
-      "differ": {
-        "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "other bytes",
-        "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "other bytes"
-      }
+      "status": "match"
     },
     "armsnes": {
-      "files": 1,
-      "status": "not shipped",
-      "differ": {
-        "RetroArch/.retroarch/cores64/armsnes_libretro.so": "other bytes"
-      }
+      "files": 2,
+      "status": "match"
     },
     "ffmpeg": {
       "files": 1,
@@ -5009,31 +5055,47 @@
     },
     "standalone:armn64-arm64-20261115": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "RetroArch/.retroarch/cores64/armn64_libretro.so": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:armn64-arm64-20261129"
+      ]
     },
     "standalone:armn64-arm64-20261120": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "RetroArch/.retroarch/cores64/armn64_libretro.so": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:armn64-arm64-20261129"
+      ]
+    },
+    "standalone:armn64-arm64-20261129": {
+      "files": 1,
+      "status": "match"
     },
     "standalone:armnes_arcade-arm64-20261117": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "other bytes"
-      }
+      },
+      "by": [
+        "armnes_arcade"
+      ]
     },
     "standalone:armnes_arcade-armhf-20261117": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "other bytes"
-      }
+      },
+      "by": [
+        "armnes_arcade"
+      ]
     },
     "standalone:atari800-arm64-20250506": {
       "files": 1,
@@ -5066,45 +5128,71 @@
     },
     "standalone:dsperate-a30": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate.a30": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-a30-v4.1.0"
+      ]
     },
     "standalone:dsperate-a30-v3.4.0": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate.a30": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-a30-v4.1.0"
+      ]
     },
     "standalone:dsperate-a30-v4.0.1": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate.a30": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-a30-v4.1.0"
+      ]
+    },
+    "standalone:dsperate-a30-v4.1.0": {
+      "files": 1,
+      "status": "match"
     },
     "standalone:dsperate-arm64": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-arm64-v4.1.0"
+      ]
     },
     "standalone:dsperate-arm64-v3.4.0": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-arm64-v4.1.0"
+      ]
     },
     "standalone:dsperate-arm64-v4.0.1": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "Emu/NDS/dsperate": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:dsperate-arm64-v4.1.0"
+      ]
+    },
+    "standalone:dsperate-arm64-v4.1.0": {
+      "files": 1,
+      "status": "match"
     },
     "standalone:easyrpg-arm64-20261118": {
       "files": 1,
@@ -5124,10 +5212,21 @@
     },
     "standalone:fbneo-arm64-20250506": {
       "files": 1,
-      "status": "not shipped",
+      "status": "replaced",
       "differ": {
         "RetroArch/.retroarch/cores64/fbneo_libretro.so": "other bytes"
-      }
+      },
+      "by": [
+        "standalone:fbneo-arm64-20261125"
+      ]
+    },
+    "standalone:fbneo-arm64-20261125": {
+      "files": 1,
+      "status": "match"
+    },
+    "standalone:fbneo-armhf-20261125": {
+      "files": 1,
+      "status": "match"
     },
     "standalone:flycast-libretro-t3": {
       "files": 1,
@@ -5466,6 +5565,37 @@
       "files": 1,
       "status": "match"
     },
+    "standalone:stella2014-arm64-20261129": {
+      "files": 1,
+      "status": "replaced",
+      "differ": {
+        "RetroArch/.retroarch/cores64/stella2014_libretro.so": "other bytes"
+      },
+      "by": [
+        "standalone:stella2014-arm64-20250506"
+      ]
+    },
+    "standalone:stella2014-armhf-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/stella2014_libretro.so": "other bytes"
+      }
+    },
+    "standalone:stella2023-arm64-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/stella2023_libretro.so": "absent"
+      }
+    },
+    "standalone:stella2023-armhf-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/stella2023_libretro.so": "absent"
+      }
+    },
     "standalone:swanstation-arm64-20260925": {
       "files": 1,
       "status": "match"
@@ -5542,11 +5672,7 @@
     },
     "superwhizkid": {
       "files": 2,
-      "status": "not shipped",
-      "differ": {
-        "RetroArch/.retroarch/cores/superwhizkid_libretro.so": "other bytes",
-        "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": "other bytes"
-      }
+      "status": "match"
     }
   }
 }

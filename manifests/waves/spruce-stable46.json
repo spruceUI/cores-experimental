@@ -280,7 +280,8 @@
       "recipes": [
         "standalone:dsperate-arm64",
         "standalone:dsperate-arm64-v3.4.0",
-        "standalone:dsperate-arm64-v4.0.1"
+        "standalone:dsperate-arm64-v4.0.1",
+        "standalone:dsperate-arm64-v4.1.0"
       ],
       "families": [
         "ANBERNIC_RGXX",
@@ -305,7 +306,8 @@
       "recipes": [
         "standalone:dsperate-a30",
         "standalone:dsperate-a30-v3.4.0",
-        "standalone:dsperate-a30-v4.0.1"
+        "standalone:dsperate-a30-v4.0.1",
+        "standalone:dsperate-a30-v4.1.0"
       ],
       "families": [
         "ANBERNIC_RGXX",
@@ -1061,7 +1063,8 @@
       ],
       "status": "recipe",
       "recipes": [
-        "fbneo"
+        "fbneo",
+        "standalone:fbneo-armhf-20261125"
       ],
       "families": [
         "ANBERNIC_RGXX",
@@ -2160,7 +2163,8 @@
       ],
       "status": "recipe",
       "recipes": [
-        "stella2014"
+        "stella2014",
+        "standalone:stella2014-armhf-20261129"
       ],
       "families": [
         "MIYOO_A30",
@@ -4419,9 +4423,10 @@
       }
     },
     "armsnes": {
-      "files": 1,
+      "files": 2,
       "status": "not shipped",
       "differ": {
+        "RetroArch/.retroarch/cores/armsnes_libretro.so": "absent",
         "RetroArch/.retroarch/cores64/armsnes_libretro.so": "absent"
       }
     },
@@ -4452,6 +4457,13 @@
       }
     },
     "standalone:armn64-arm64-20261120": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/armn64_libretro.so": "absent"
+      }
+    },
+    "standalone:armn64-arm64-20261129": {
       "files": 1,
       "status": "not shipped",
       "differ": {
@@ -4525,6 +4537,13 @@
         "Emu/NDS/dsperate.a30": "other bytes"
       }
     },
+    "standalone:dsperate-a30-v4.1.0": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "Emu/NDS/dsperate.a30": "other bytes"
+      }
+    },
     "standalone:dsperate-arm64": {
       "files": 1,
       "status": "not shipped",
@@ -4540,6 +4559,13 @@
       }
     },
     "standalone:dsperate-arm64-v4.0.1": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "Emu/NDS/dsperate": "other bytes"
+      }
+    },
+    "standalone:dsperate-arm64-v4.1.0": {
       "files": 1,
       "status": "not shipped",
       "differ": {
@@ -4571,6 +4597,23 @@
     "standalone:fbneo-arm64-20250506": {
       "files": 1,
       "status": "match"
+    },
+    "standalone:fbneo-arm64-20261125": {
+      "files": 1,
+      "status": "replaced",
+      "differ": {
+        "RetroArch/.retroarch/cores64/fbneo_libretro.so": "other bytes"
+      },
+      "by": [
+        "standalone:fbneo-arm64-20250506"
+      ]
+    },
+    "standalone:fbneo-armhf-20261125": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/fbneo_libretro.so": "other bytes"
+      }
     },
     "standalone:flycast-libretro-t3": {
       "files": 1,
@@ -4949,6 +4992,37 @@
     "standalone:stella2014-arm64-20250506": {
       "files": 1,
       "status": "match"
+    },
+    "standalone:stella2014-arm64-20261129": {
+      "files": 1,
+      "status": "replaced",
+      "differ": {
+        "RetroArch/.retroarch/cores64/stella2014_libretro.so": "other bytes"
+      },
+      "by": [
+        "standalone:stella2014-arm64-20250506"
+      ]
+    },
+    "standalone:stella2014-armhf-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/stella2014_libretro.so": "other bytes"
+      }
+    },
+    "standalone:stella2023-arm64-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/stella2023_libretro.so": "absent"
+      }
+    },
+    "standalone:stella2023-armhf-20261129": {
+      "files": 1,
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/stella2023_libretro.so": "absent"
+      }
     },
     "standalone:swanstation-arm64-20260925": {
       "files": 1,
