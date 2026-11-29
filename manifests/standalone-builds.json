@@ -9394,6 +9394,370 @@
         },
         "note": "matched byte for byte by CE run 45655610942 (dbc817f)"
       }
+    },
+    "armn64-arm64-20261129": {
+      "extends": "armn64-arm64-20261115",
+      "description": "armN64 (MagnominusGit/armN64 main at the run, d9b14809 'States: x86 and ARM save the same bytes'; armulators submodule 3dc61ccb): spruce's cores64/armn64_libretro.so since ce080a7c7, from the core_armn64 job of Cores-spruce's 'Build All Cores (3/3 — Custom)' run 46222167143 at b86b07b37 (2026-11-29 03:54Z, no core_ref), built as armn64-arm64-20261115 says; its log prints the build ID, d4f511b3.",
+      "source": {
+        "url": "https://github.com/MagnominusGit/armN64.git",
+        "commit": "d9b1480992f9e5b6a92c5bc891460628a3448f38",
+        "tree": "07b173081f334e142056ad720a00a4e9c700194b",
+        "requested_ref": "refs/heads/main (at the run)",
+        "path": "/armn64"
+      },
+      "source_date_epoch": 1795912639,
+      "steps": [
+        "git submodule update --init --recursive",
+        "test \"$(git -C armulators rev-parse HEAD)\" = 3dc61ccb0cd2ebc46db91e1df873e51e7422f99b",
+        "chown -R 1001:1001 /armn64",
+        "cmake -S . -B build-arm64 -DCMAKE_BUILD_TYPE=Release -DARMN64_TUNE=OFF && cmake --build build-arm64 --target armn64_libretro -j\"$(nproc)\""
+      ],
+      "shipped": {
+        "spruceos": "ce080a7c7",
+        "source": "spruceOS ce080a7c7 (ryanmsartor, 2026-11-28, \"update armulators: ... armn64: uhhh whatever the latest commit is\")",
+        "files": {
+          "cores64/armn64_libretro.so": "a438fbd1d003d1c133c3e172a6375043e6d73f858b9c8ed90e84f65239d17cb9"
+        }
+      }
+    },
+    "fbneo-arm64-20261125": {
+      "description": "FinalBurn Neo (libretro/FBNeo, non-commercial licence) as spruce ships it since 46845acd1 (cores64/): Cores-spruce's 'Build fbneo' run 45540078550 at dd77d347f (2026-11-25 03:27Z, PR #19's core_ref 1f769447): libretro-super's `./libretro-fetch.sh fbneo`, a checkout of 1f769447 (the core embeds 'GIT1f769447f', 9 characters) and `./libretro-build.sh fbneo`, then `aarch64-linux-gnu-strip --strip-unneeded`, in Cores-spruce's arm64 image.",
+      "source": {
+        "url": "https://github.com/libretro/FBNeo.git",
+        "commit": "1f769447fe0ffee8a983ba7878f036ed6d8a2c06",
+        "tree": "3ffd9122ed1d396619564fa20ad15c4a0eafed58",
+        "requested_ref": "core_ref 1f769447 in the run (v1.0.0.03)",
+        "path": "/libretro-super/libretro-fbneo"
+      },
+      "toolchain": "cores-spruce-arm64",
+      "source_date_epoch": 1795503707,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=9'"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh fbneo",
+        "aarch64-linux-gnu-strip --strip-unneeded dist/unix/fbneo_libretro.so"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/fbneo_libretro.so",
+            "to": "cores64/fbneo_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores64/fbneo_libretro.so": "RetroArch/.retroarch/cores64/fbneo_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "46845acd1",
+        "source": "spruceOS 46845acd1 (SundownerSport, 2026-11-24, \"update fbneo to 1f769447 (v1.0.0.03)\")",
+        "files": {
+          "cores64/fbneo_libretro.so": "779aefb28b51138b79d5bc9ef9c9bd98b7e4ff037204b35c1b76c3a2843c02fe"
+        }
+      }
+    },
+    "fbneo-armhf-20261125": {
+      "description": "FinalBurn Neo (libretro/FBNeo, non-commercial licence) as spruce ships it since 46845acd1 (cores/): Cores-spruce's 'Build fbneo' run 45540078550 at dd77d347f (2026-11-25 03:27Z, PR #19's core_ref 1f769447): libretro-super's `./libretro-fetch.sh fbneo`, a checkout of 1f769447 (the core embeds 'GIT1f769447f', 9 characters) and `./libretro-build.sh fbneo` with the HWCAP2_* defines the A30 sysroot lacks, unstripped, in Cores-spruce's armhf image.",
+      "source": {
+        "url": "https://github.com/libretro/FBNeo.git",
+        "commit": "1f769447fe0ffee8a983ba7878f036ed6d8a2c06",
+        "tree": "3ffd9122ed1d396619564fa20ad15c4a0eafed58",
+        "requested_ref": "core_ref 1f769447 in the run (v1.0.0.03)",
+        "path": "/libretro-super/libretro-fbneo"
+      },
+      "toolchain": "cores-spruce-armhf",
+      "source_date_epoch": 1795503707,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=9'",
+        "CFLAGS": "-DHWCAP2_AES=1 -DHWCAP2_CRC32=16 -DHWCAP2_SHA1=4 -DHWCAP2_SHA2=8",
+        "CXXFLAGS": "-DHWCAP2_AES=1 -DHWCAP2_CRC32=16 -DHWCAP2_SHA1=4 -DHWCAP2_SHA2=8"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh fbneo"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/fbneo_libretro.so",
+            "to": "cores/fbneo_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores/fbneo_libretro.so": "RetroArch/.retroarch/cores/fbneo_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "46845acd1",
+        "source": "spruceOS 46845acd1 (SundownerSport, 2026-11-24, \"update fbneo to 1f769447 (v1.0.0.03)\")",
+        "files": {
+          "cores/fbneo_libretro.so": "9566b91ee4f57a6f4bc6aa9e3a87ee5e0f6eb35ef16bfd5a6f3176aa064ac32c"
+        }
+      }
+    },
+    "dsperate-a30-v4.1.0": {
+      "extends": "dsperate-a30-v4.0.1",
+      "description": "DSperate v4.1.0: Emu/NDS/dsperate.a30 on the Miyoo A30 since c32e7f18a. Built as dsperate-a30-v4.0.1 says, in the a30 job of spruceUI/DSperate-spruce@74fff8f3c's 'Build All' run 46085301164 (2026-11-27 23:57Z; DSPERATE_VERSION=v4.1.0, 53a06857 'chore: refresh PGO profiles for v4.1.0', SKIP_TESTS=1); that job's ccache had 0 hits of 14, a cold build.",
+      "source": {
+        "url": "https://github.com/beebono/DSperate.git",
+        "commit": "53a068572de92e57020af1f58e578a28f3f10627",
+        "tree": "81068622853f3a77ae2bcc1df280aa4fbb6ecbde",
+        "requested_ref": "refs/tags/v4.1.0",
+        "path": "/build/DSperate"
+      },
+      "source_date_epoch": 1795823845,
+      "shipped": {
+        "spruceos": "c32e7f18a",
+        "source": "spruceOS c32e7f18a (Noxwell, 2026-11-27, \"update DSperate to v4.1.0\")",
+        "files": {
+          "dsperate.a30": "6fdd0b37a8d5f429d9afba2d6ae3155b2b36c4324af9c5bbeeabf2c576050118"
+        }
+      }
+    },
+    "dsperate-arm64-v4.1.0": {
+      "extends": "dsperate-arm64-v4.0.1",
+      "description": "DSperate v4.1.0: Emu/NDS/dsperate on every 64-bit device since c32e7f18a. Built as dsperate-arm64-v4.0.1 says, in the universal job of spruceUI/DSperate-spruce@74fff8f3c's 'Build All' run 46085301164 (2026-11-27 23:57Z; DSPERATE_VERSION=v4.1.0, 53a06857 'chore: refresh PGO profiles for v4.1.0', SKIP_TESTS=1): it restored the same actions/cache key, ccache-dsperate-aarch64-74fff8f3c (saved by run 42528347767 and never again), so the same three PGO builds of 11-08 come first; its ccache reported 95 preprocessed hits.",
+      "source": {
+        "url": "https://github.com/beebono/DSperate.git",
+        "commit": "53a068572de92e57020af1f58e578a28f3f10627",
+        "tree": "81068622853f3a77ae2bcc1df280aa4fbb6ecbde",
+        "requested_ref": "refs/tags/v4.1.0",
+        "path": "/build/DSperate"
+      },
+      "source_date_epoch": 1795823845,
+      "steps": [
+        "cd /build && tar xf SDL2-2.26.1.tar.gz && cd SDL2-2.26.1",
+        "./configure --host=aarch64-linux-gnu --build=x86_64-pc-linux-gnu --prefix=/build/local --enable-shared --disable-static --enable-video-wayland --disable-video-x11 --disable-video-rpi --disable-oss --disable-esd --disable-arts CC=\"ccache aarch64-linux-gnu-gcc-10\" CXX=\"ccache aarch64-linux-gnu-g++-10\"",
+        "make -j\"$(nproc)\" && make install",
+        "grep -q '^#define SDL_VIDEO_DRIVER_WAYLAND' /build/local/include/SDL2/SDL_config.h",
+        "export PKG_CONFIG_PATH=\"/build/local/lib/pkgconfig:$PKG_CONFIG_PATH\" PKG_CONFIG_LIBDIR=\"/build/local/lib/pkgconfig:$PKG_CONFIG_LIBDIR\"",
+        "cd /build/DSperate",
+        "ds_configure() { cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=/toolchain-aarch64.cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-pthread -DCMAKE_CXX_FLAGS=-pthread \"-DCMAKE_EXE_LINKER_FLAGS=-pthread -Wl,--no-as-needed -lpthread -Wl,--as-needed -static-libstdc++ -static-libgcc -L/build/local/lib -Wl,-rpath-link,/build/local/lib -L/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/usr/lib/aarch64-linux-gnu\" -DDSPERATE_JIT=ON -DDSPERATE_NEON=ON -DDSPERATE_GLES=ON -DDSPERATE_HEADLESS=OFF -DDSPERATE_SDL=ON -DDSPERATE_WAYLAND=OFF -DDSPERATE_PGO=use -DDSPERATE_TESTS=OFF; }",
+        "for stage in '109ecfd55e23ee818ac85ae531320e3666916273 /patches/0001-spruce-menu-colours.py' '109ecfd55e23ee818ac85ae531320e3666916273 /patches/0001-spruce-menu-colours.py /build/stage-patches/0002-cheevos-host-env.py' 'ecb27c96a80dd2c4bf31a0316f9eef9354d73e04 /patches/0001-spruce-menu-colours.py'; do set -- $stage; git checkout -q -f \"$1\"; git clean -qfdx; shift; for patch in \"$@\"; do python3 \"$patch\"; done; ds_configure; cmake --build build -j\"$(nproc)\"; done",
+        "git checkout -q -f 53a068572de92e57020af1f58e578a28f3f10627",
+        "git clean -qfdx",
+        "ccache --zero-stats",
+        "for patch in /patches/*.py; do python3 \"$patch\" || exit 1; done",
+        "ds_configure",
+        "grep -q -- '-DDSPERATE_JIT=1' build/compile_commands.json && grep -q -- '-DDSPERATE_NEON=1' build/compile_commands.json && grep -q -- '-DDSPERATE_GLES=1' build/compile_commands.json && grep -q -- '-fprofile-use=' build/compile_commands.json",
+        "grep '^DSPERATE_PGO_DIR:PATH=' build/CMakeCache.txt",
+        "cmake --build build -j\"$(nproc)\"",
+        "ccache --show-stats"
+      ],
+      "shipped": {
+        "spruceos": "c32e7f18a",
+        "source": "spruceOS c32e7f18a (Noxwell, 2026-11-27, \"update DSperate to v4.1.0\")",
+        "files": {
+          "dsperate": "edca574f8b7ea3aa63569d32cee81036f0e3c49d6a2a037217eecfd69b317e79"
+        }
+      }
+    },
+    "stella2014-arm64-20261129": {
+      "description": "stella2014 as spruce ships it in cores64/ since 50a85e8cd: Cores-spruce's build-stella2014.yml (libretro-fetch, libretro-build, unstripped); the core embeds '3.9.3 7d1361e', the repo's tip since 2026-09-04, so the run is not pinned down further, in Cores-spruce's arm64 image.",
+      "source": {
+        "url": "https://github.com/libretro/stella2014-libretro.git",
+        "commit": "7d1361e407e63f29e52892655069e5fb4096e691",
+        "tree": "e1ba548e83d7493df0fe23a53bef4da0bd7a4feb",
+        "requested_ref": "the default branch's tip at the run",
+        "path": "/libretro-super/libretro-stella2014"
+      },
+      "toolchain": "cores-spruce-arm64",
+      "source_date_epoch": 1788524917,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=7'"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh stella2014"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/stella2014_libretro.so",
+            "to": "cores64/stella2014_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores64/stella2014_libretro.so": "RetroArch/.retroarch/cores64/stella2014_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libstdc++.so.6"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "50a85e8cd",
+        "source": "spruceOS 50a85e8cd (ryanmsartor, 2026-11-29, \"Update stella2014 to latest\")",
+        "files": {
+          "cores64/stella2014_libretro.so": "953b5a082c04ad2dba8f65d331061bd3ab27a45bb58c08bf8c47c57c4c1912bb"
+        }
+      }
+    },
+    "stella2014-armhf-20261129": {
+      "description": "stella2014 as spruce ships it in cores/ since 50a85e8cd: Cores-spruce's build-stella2014.yml (libretro-fetch, libretro-build, unstripped); the core embeds '3.9.3 7d1361e', the repo's tip since 2026-09-04, so the run is not pinned down further, in Cores-spruce's armhf image.",
+      "source": {
+        "url": "https://github.com/libretro/stella2014-libretro.git",
+        "commit": "7d1361e407e63f29e52892655069e5fb4096e691",
+        "tree": "e1ba548e83d7493df0fe23a53bef4da0bd7a4feb",
+        "requested_ref": "the default branch's tip at the run",
+        "path": "/libretro-super/libretro-stella2014"
+      },
+      "toolchain": "cores-spruce-armhf",
+      "source_date_epoch": 1788524917,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=7'"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh stella2014"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/stella2014_libretro.so",
+            "to": "cores/stella2014_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores/stella2014_libretro.so": "RetroArch/.retroarch/cores/stella2014_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libstdc++.so.6"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "50a85e8cd",
+        "source": "spruceOS 50a85e8cd (ryanmsartor, 2026-11-29, \"Update stella2014 to latest\")",
+        "files": {
+          "cores/stella2014_libretro.so": "4410e4baa068f293785d2f3cd3c6af02ff4c2e3ce747745a13f6c55d6d1eb661"
+        }
+      }
+    },
+    "stella2023-arm64-20261129": {
+      "description": "stella2023 as spruce ships it in cores64/ since 3abddf97b: Cores-spruce's 'Build stella2023' run 46286581103 at d948ad556 (2026-11-29 16:54Z, no core_ref; libretro-fetch, libretro-build, unstripped); the core embeds '7.0_pre ba52c43b9', in Cores-spruce's arm64 image.",
+      "source": {
+        "url": "https://github.com/libretro/stella2023.git",
+        "commit": "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b",
+        "tree": "21513df12acec8f89c572de15fdc893323f321a5",
+        "requested_ref": "the default branch's tip at the run",
+        "path": "/libretro-super/libretro-stella2023"
+      },
+      "toolchain": "cores-spruce-arm64",
+      "source_date_epoch": 1788043885,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=9'"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh stella2023"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/stella2023_libretro.so",
+            "to": "cores64/stella2023_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores64/stella2023_libretro.so": "RetroArch/.retroarch/cores64/stella2023_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "3abddf97b",
+        "source": "spruceOS 3abddf97b (ryanmsartor, 2026-11-29, \"add stella2023 core as an option for 2600 emulation\")",
+        "files": {
+          "cores64/stella2023_libretro.so": "69de5d8bec231eccaac6bcb6d4126325bd66335c0889b3d66e7013edecec6a14"
+        }
+      }
+    },
+    "stella2023-armhf-20261129": {
+      "description": "stella2023 as spruce ships it in cores/ since 3abddf97b: Cores-spruce's 'Build stella2023' run 46286581103 at d948ad556 (2026-11-29 16:54Z, no core_ref; libretro-fetch, libretro-build, unstripped); the core embeds '7.0_pre ba52c43b9', in Cores-spruce's armhf image.",
+      "source": {
+        "url": "https://github.com/libretro/stella2023.git",
+        "commit": "ba52c43b9eda950eb0c0eec69cda9b17dee8c39b",
+        "tree": "21513df12acec8f89c572de15fdc893323f321a5",
+        "requested_ref": "the default branch's tip at the run",
+        "path": "/libretro-super/libretro-stella2023"
+      },
+      "toolchain": "cores-spruce-armhf",
+      "source_date_epoch": 1788043885,
+      "env": {
+        "GIT_CONFIG_PARAMETERS": "'core.abbrev=9'"
+      },
+      "steps": [
+        "cd /libretro-super",
+        "./libretro-build.sh stella2023"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/libretro-super/dist/unix/stella2023_libretro.so",
+            "to": "cores/stella2023_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores/stella2023_libretro.so": "RetroArch/.retroarch/cores/stella2023_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-armhf.so.3",
+          "libc.so.6",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
+      },
+      "shipped": {
+        "spruceos": "3abddf97b",
+        "source": "spruceOS 3abddf97b (ryanmsartor, 2026-11-29, \"add stella2023 core as an option for 2600 emulation\")",
+        "files": {
+          "cores/stella2023_libretro.so": "dc7ebcb5ffb254742932e31d1d77a88afcd411c9fb5976559cf0a1cc12e2438a"
+        }
+      }
     }
   }
 }

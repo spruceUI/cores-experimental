@@ -146,7 +146,7 @@
     "armgba": {
       "source": {
         "url": "https://github.com/MagnominusGit/armGBA.git",
-        "commit": "df6b2631291f249d54a00dd14f49bc893e438feb",
+        "commit": "a7eb55418099891784e04c6a62e5d6eca103ae85",
         "requested_ref": "refs/heads/main"
       },
       "targets": [
@@ -171,16 +171,15 @@
       },
       "metadata": {
         "artifact_name": "armgba_libretro.info",
-        "repo_path": "metadata/armgba/spruceos-91c8cfa63.info"
+        "repo_path": "metadata/armgba/spruceos-ce080a7c7.info"
       },
       "shipped": {
-        "spruceos": "91c8cfa63",
-        "source": "spruceOS 91c8cfa63 (ryanmsartor, 2026-11-19, \"update all armulators to latest\"), from the core_armgba job of Cores-spruce's 'Build All Cores (3/3 — Custom)' run 44656296759 at 41298a556 (2026-11-20 01:49Z, no ref: armGBA main df6b2631 = v1.8.1); its log prints the arm64 build ID, 8f49d08e",
-        "note": "matched byte for byte by CE run 45549414073 (6c4e081), both arches",
+        "spruceos": "b4bd4f104",
+        "source": "spruceOS b4bd4f104 (ryanmsartor, 2026-11-29, \"update armgba to \\\"2.1\\\"\"), from Cores-spruce's 'Build armgba' run 46287193110 at d948ad556 (2026-11-29 17:01Z, no core_ref: armGBA main a7eb5541, after ce080a7c7's 8fa0b2ed 'Version 2.1'); its log prints the arm64 build ID, dca17df8",
         "variant": "release-arm64-generic + release-armhf-generic",
         "files": {
-          "RetroArch/.retroarch/cores64/armgba_libretro.so": "042405958d335c33a38abdc1f155841d463d0cb12576205f47cab66577435581",
-          "RetroArch/.retroarch/cores/armgba_libretro.so": "20edd2ac0bf81f8cba7e9e14c4fc77fe0b92bb235747c2d5ecc40d03455a0325"
+          "RetroArch/.retroarch/cores64/armgba_libretro.so": "410a6e58a4a4b0cdc4a00f33749d3932105de03295bfd7ad72d9de8cf44b2a51",
+          "RetroArch/.retroarch/cores/armgba_libretro.so": "30b00e0b3cfe1ab30992366d13c24ac632dd98f225c2c7c68a6f25a3e162a4b2"
         }
       }
     },
@@ -214,7 +213,7 @@
     "armnes": {
       "source": {
         "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "f88b792d58ff616d00dc47a151c6aa646478992f",
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e",
         "requested_ref": "refs/heads/main"
       },
       "targets": [
@@ -242,21 +241,20 @@
         "repo_path": "metadata/armnes/spruceos-4497d1d58.info"
       },
       "shipped": {
-        "spruceos": "4497d1d58",
-        "source": "spruceOS 4497d1d58 (SundownerSport, 2026-11-23, \"update armnes to v1.5, add it as a Gamate core\"), from Cores-spruce's 'Build armnes' run 45315763489 at ba56b1556 (2026-11-24 02:55Z, no ref: armNES main f88b792d, two commits after the v1.5 tag 12655bb1; armulators 3dc61ccb)",
-        "note": "matched byte for byte by CE run 45532414552 (246dbd0), both arches",
+        "spruceos": "ce080a7c7",
+        "source": "spruceOS ce080a7c7 (ryanmsartor, 2026-11-28, \"update armulators: armsnes 1.1, armnes 1.5, armgba 2.1\"), from the core_armnes job of Cores-spruce's 'Build All Cores (3/3 — Custom)' run 46222167143 at b86b07b37 (2026-11-29 04:00Z, no core_ref: armNES main 146a3e7e (v1.5 + 'PPU: SSE4.1 tiles')); its log prints the arm64 build ID, 59757a10",
         "variant": "release-arm64-generic + release-armhf-generic",
         "files": {
-          "RetroArch/.retroarch/cores64/armnes_libretro.so": "48290519415aa83f6b85cc2419195bb632cb059402afa034d6aad9b7aa3b2008",
-          "RetroArch/.retroarch/cores/armnes_libretro.so": "a02ebd57482acd39a646ba392efd0174ab6dace3c8c82889ee60753165ad0027"
+          "RetroArch/.retroarch/cores64/armnes_libretro.so": "eed27fac8c20dfcc0d08495e39d959d10caa0774287b4c8d35b832cc83db0465",
+          "RetroArch/.retroarch/cores/armnes_libretro.so": "eae81ee6511424807f86461f4d2a5733329b64cef9b2e599d215d8773126f0a5"
         }
       }
     },
     "armnes_arcade": {
       "source": {
         "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "02baef18734a86ba41d2d52803e50f2dcc9837f9",
-        "requested_ref": "refs/tags/v1.4.1"
+        "commit": "146a3e7e837d3441d5680c3fb12c8acf84055c2e",
+        "requested_ref": "refs/heads/main"
       },
       "targets": [
         "arm64",
@@ -280,16 +278,15 @@
       },
       "metadata": {
         "artifact_name": "armnes_arcade_libretro.info",
-        "repo_path": "metadata/armnes_arcade/spruceos-3345ffa1d.info"
+        "repo_path": "metadata/armnes_arcade/spruceos-ce080a7c7.info"
       },
       "shipped": {
-        "spruceos": "3345ffa1d",
-        "source": "spruceOS 3345ffa1d (SundownerSport, 2026-11-21, \"update armnes and armnes_arcade to v1.4.1\"), from Cores-spruce's 'Build armnes_arcade' run 44958361942 at 4227a6232 (2026-11-21 22:45Z, REF=v1.4.1: 02baef18; armulators 3dc61ccb). No menu offers the core (spare)",
-        "note": "matched byte for byte by CE run 45547191147 (681cbba), both arches",
+        "spruceos": "ce080a7c7",
+        "source": "spruceOS ce080a7c7 (ryanmsartor, 2026-11-28, \"update armulators: armsnes 1.1, armnes 1.5, armgba 2.1\"), from the core_armnes_arcade job of Cores-spruce's 'Build All Cores (3/3 — Custom)' run 46222167143 at b86b07b37 (2026-11-29 04:01Z, no core_ref: armNES main 146a3e7e); its log prints the arm64 build ID, 46968207",
         "variant": "release-arm64-generic + release-armhf-generic",
         "files": {
-          "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "1234833f6bc67e56ba04106e118f68695bac4c771ad146a1e9050ded99e9b5d4",
-          "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "4499918c76c9aa12626a71f8626b30739e2912ebb23a443502474d561e9c1f3e"
+          "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "e62fcf11ddc6b737d4c71f2d6dd896b6592ee9fc0ee31ec27f20f2d7b9ffcc66",
+          "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "04b766e5af07c961b1271dcfb7ca66cfa4f3559ea0bd01cbda2df066759e37cf"
         }
       }
     },
@@ -2844,8 +2841,8 @@
     "superwhizkid": {
       "source": {
         "url": "https://github.com/ryanmsartor/superwhizkid.git",
-        "commit": "dd5c007bcf6cb0ad2301ca733d0c59e9cdf1d968",
-        "requested_ref": "refs/tags/v0.4.0"
+        "commit": "52231997663ed882441c0452f288f35c04e503d4",
+        "requested_ref": "refs/tags/v0.5.1"
       },
       "targets": [
         "arm64",
@@ -2868,16 +2865,15 @@
       },
       "metadata": {
         "artifact_name": "superwhizkid_libretro.info",
-        "repo_path": "metadata/superwhizkid/spruceos-fbe86ef2b.info"
+        "repo_path": "metadata/superwhizkid/spruceos-63b2e1d2e.info"
       },
       "shipped": {
-        "spruceos": "fbe86ef2b",
-        "source": "spruceOS fbe86ef2b (ryanmsartor, 2026-11-21, \"update superwhizkid to v0.4.0\"): the v0.4.0 release asset (superwhizkid_libretro.zip, sha256 02fcc06a), built by ryanmsartor/superwhizkid's 'Build and package cores' run 44982944679 at dd5c007b",
-        "note": "matched byte for byte by CE run 45549414073 (6c4e081), both arches",
+        "spruceos": "63b2e1d2e",
+        "source": "spruceOS 63b2e1d2e (ryanmsartor, 2026-11-26, \"update swk to v0.5.1\"): the v0.5.1 release asset of ryanmsartor/superwhizkid (superwhizkid_libretro.zip, 2026-11-27 03:43Z, tag 52231997)",
         "variant": "release-arm64-generic + release-armhf-generic",
         "files": {
-          "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": "280fc1d33b2fb95b0ff33e470bc1e092261a61e5a9679cfc1d42fc0c949c29b1",
-          "RetroArch/.retroarch/cores/superwhizkid_libretro.so": "d1356cb87e598b8f9881f6e7cb68ce22706c4e1f750dc2168a38b2672c9d3c1d"
+          "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": "376c04f938496977554732a98703157b887f1f94c603feddf777172099c036b1",
+          "RetroArch/.retroarch/cores/superwhizkid_libretro.so": "3a4dddd8557c817d1c2a58310601ca413b72da36aa1e1f8a8271b6e4e085471a"
         }
       },
       "known_good": {
@@ -3408,7 +3404,7 @@
     "armsnes": {
       "source": {
         "url": "https://github.com/MagnominusGit/armSNES.git",
-        "commit": "0ae21af7e02755c70a466d0c40217b6114ee74a7",
+        "commit": "a959a55663f75905936e0a492d69c4fe4e4df331",
         "requested_ref": "refs/heads/main"
       },
       "targets": [
@@ -3433,17 +3429,15 @@
       },
       "metadata": {
         "artifact_name": "armsnes_libretro.info",
-        "source_path": "/tmp/core-source/libretro/armsnes_libretro.info"
+        "repo_path": "metadata/armsnes/spruceos-ce080a7c7.info"
       },
       "shipped": {
-        "spruceos": "d7ce3dc52",
-        "note": "spruceOS d7ce3dc52 (cobaltgit, 2026-11-19) ships the 64-bit core only; the pin is main's tip at that import",
-        "variant": "release-arm64-generic",
+        "spruceos": "ce080a7c7",
+        "source": "spruceOS ce080a7c7 (ryanmsartor, 2026-11-28, \"update armulators: armsnes 1.1, armnes 1.5, armgba 2.1\"), from the core_armsnes job of Cores-spruce's 'Build All Cores (3/3 — Custom)' run 46222167143 at b86b07b37 (2026-11-29 04:01Z, no core_ref: armSNES main a959a556 (1.1)); its log prints the arm64 build ID, 2bf2ad59",
+        "variant": "release-arm64-generic + release-armhf-generic",
         "files": {
-          "RetroArch/.retroarch/cores64/armsnes_libretro.so": "e939f1fb0a802f591156d3326def5ebf34a87d8ffd6ba597c40dc02ff253db74"
-        },
-        "differs": {
-          "RetroArch/.retroarch/cores64/armsnes_libretro.so": "spruce's copy (cobaltgit, d7ce3dc52) was built with an LLVM toolchain: lld's .relro_padding, a static libc++ (__lcxx_override), no .comment, glibc 2.17 exactly; this GCC 9.4 build (run 44613807205) and the v0.1a release asset (GCC) both differ, and neither the toolchain nor the commit is recorded"
+          "RetroArch/.retroarch/cores64/armsnes_libretro.so": "6d3afffa2049c1e73f729d8173e4f749724e4acd97a76c28ed578ad3a0bf50a1",
+          "RetroArch/.retroarch/cores/armsnes_libretro.so": "249aca87b43d9ac657b1a1a8f0f8fb2d178b5579c06c942e0a57030f8b667941"
         }
       }
     }
