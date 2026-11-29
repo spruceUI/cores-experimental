@@ -3,13 +3,13 @@
   "wave": "spruce-nightly",
   "defined_by": {
     "repo": "spruceUI/spruceOS",
-    "ref": "4497d1d58c5807a1266b7c354419f7d67cf4840b",
-    "commit": "4497d1d58c5807a1266b7c354419f7d67cf4840b",
-    "date": "2026-11-23",
+    "ref": "204ec228407a0a5ac205cf5612118956301b6bb3",
+    "commit": "204ec228407a0a5ac205cf5612118956301b6bb3",
+    "date": "2026-11-29",
     "nightly": {
-      "tag": "v4.6.1-20261124",
-      "run": 45316452954,
-      "built": "2026-11-24T03:00:39Z"
+      "tag": "v4.6.1-20261129.7",
+      "run": 46241191206,
+      "built": "2026-11-29T08:08:36Z"
     }
   },
   "files": {
@@ -47,6 +47,7 @@
         "standalone:xroar"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -67,6 +68,7 @@
         "standalone:flycast-standalone-t3-lto"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -104,6 +106,7 @@
         "standalone:gametank-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -130,6 +133,7 @@
         "standalone:gametank-arm64"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -156,6 +160,7 @@
         "standalone:bigpemu"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -181,6 +186,7 @@
         "standalone:gvu-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -207,6 +213,7 @@
         "standalone:gvu-arm64"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -233,6 +240,7 @@
         "standalone:mupen64plus-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -259,6 +267,7 @@
         "standalone:mupen64plus-arm64-20260404"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -285,6 +294,7 @@
         "standalone:mupen64plus-pow2"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -295,17 +305,20 @@
       ]
     },
     "Emu/NDS/dsperate": {
-      "sha256": "7b8e914a27a4e669f877ee70d14b277cd5f16246687bc18cd97fa0b66a7b0fab",
+      "sha256": "edca574f8b7ea3aa63569d32cee81036f0e3c49d6a2a037217eecfd69b317e79",
       "kind": "standalone",
       "names": [
         "DSperate",
         "DSperate-Tate"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
+        "standalone:dsperate-arm64",
+        "standalone:dsperate-arm64-v3.4.0",
         "standalone:dsperate-arm64-v4.0.1"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -315,25 +328,23 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "standalone:dsperate-arm64-v4.0.1",
-        "url": "https://github.com/beebono/DSperate.git",
-        "commit": "5ad9c21b592a9467a3d5b1a7eafd222befbed268"
-      }
+      ]
     },
     "Emu/NDS/dsperate.a30": {
-      "sha256": "72964d6648fd4d326337173ec40bc9a6571320cfa62f5ded67ebba451f779ee2",
+      "sha256": "6fdd0b37a8d5f429d9afba2d6ae3155b2b36c4324af9c5bbeeabf2c576050118",
       "kind": "standalone",
       "names": [
         "DSperate",
         "DSperate-Tate"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
+        "standalone:dsperate-a30",
+        "standalone:dsperate-a30-v3.4.0",
         "standalone:dsperate-a30-v4.0.1"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -343,12 +354,7 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "standalone:dsperate-a30-v4.0.1",
-        "url": "https://github.com/beebono/DSperate.git",
-        "commit": "5ad9c21b592a9467a3d5b1a7eafd222befbed268"
-      }
+      ]
     },
     "Emu/OPENBOR/OpenBOR_64_mod": {
       "sha256": "5b35eab30522a06484e550550ccfb008f5e7664768028c6e4dd05f80bfc28da8",
@@ -361,6 +367,7 @@
         "standalone:openbor-fflns-arm64-20260512"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -386,6 +393,7 @@
       "status": "no recipe",
       "recipes": [],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -414,6 +422,7 @@
       "status": "not shipped",
       "recipes": [],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -436,6 +445,7 @@
         "standalone:openbor-trimui"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -458,6 +468,7 @@
         "standalone:openbor-lns-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -485,6 +496,7 @@
         "standalone:openbor-new"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -512,6 +524,7 @@
         "standalone:ppsspp-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -538,6 +551,7 @@
         "standalone:ppsspp-flip"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -562,6 +576,7 @@
       "status": "not shipped",
       "recipes": [],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -583,6 +598,7 @@
         "standalone:ppsspp-smartpros"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -609,6 +625,7 @@
         "standalone:ppsspp-trimui"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -635,6 +652,7 @@
         "standalone:ppsspp-darkmoss3326"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -661,6 +679,7 @@
         "standalone:ppsspp-darkmoss3566"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -687,6 +706,7 @@
         "standalone:ppsspp-h700"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -715,6 +735,7 @@
         "standalone:yabasanshiro-arm64-pgo-next"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -740,6 +761,7 @@
         "standalone:scummvm-arm64"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -767,6 +789,7 @@
         "standalone:scummvm-a30"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -794,6 +817,7 @@
         "standalone:scummvm-mini"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -892,62 +916,61 @@
       }
     },
     "RetroArch/.retroarch/cores/armgba_libretro.so": {
-      "sha256": "20edd2ac0bf81f8cba7e9e14c4fc77fe0b92bb235747c2d5ecc40d03455a0325",
+      "sha256": "54a6f66a0b282f9c6675bd579499b7e0ec16669a8cbbe46f1f37f6d457bf1ef3",
       "kind": "core",
       "names": [
         "armgba"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "armgba"
       ],
       "families": [
         "MIYOO_A30",
         "MIYOO_MINI_FAMILY"
-      ],
-      "pin": {
-        "recipe": "armgba",
-        "url": "https://github.com/MagnominusGit/armGBA.git",
-        "commit": "df6b2631291f249d54a00dd14f49bc893e438feb"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": {
-      "sha256": "4499918c76c9aa12626a71f8626b30739e2912ebb23a443502474d561e9c1f3e",
+      "sha256": "04b766e5af07c961b1271dcfb7ca66cfa4f3559ea0bd01cbda2df066759e37cf",
       "kind": "core",
       "names": [
         "armnes_arcade"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
-        "armnes_arcade"
+        "armnes_arcade",
+        "standalone:armnes_arcade-armhf-20261117"
       ],
       "families": [],
-      "spare": true,
-      "pin": {
-        "recipe": "armnes_arcade",
-        "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "02baef18734a86ba41d2d52803e50f2dcc9837f9"
-      }
+      "spare": true
     },
     "RetroArch/.retroarch/cores/armnes_libretro.so": {
-      "sha256": "a02ebd57482acd39a646ba392efd0174ab6dace3c8c82889ee60753165ad0027",
+      "sha256": "eae81ee6511424807f86461f4d2a5733329b64cef9b2e599d215d8773126f0a5",
       "kind": "core",
       "names": [
         "armnes"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "armnes"
       ],
       "families": [
         "MIYOO_A30",
         "MIYOO_MINI_FAMILY"
+      ]
+    },
+    "RetroArch/.retroarch/cores/armsnes_libretro.so": {
+      "sha256": "249aca87b43d9ac657b1a1a8f0f8fb2d178b5579c06c942e0a57030f8b667941",
+      "kind": "core",
+      "names": [
+        "armsnes"
       ],
-      "pin": {
-        "recipe": "armnes",
-        "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "f88b792d58ff616d00dc47a151c6aa646478992f"
-      }
+      "status": "recipe",
+      "recipes": [
+        "armsnes"
+      ],
+      "families": [],
+      "spare": true
     },
     "RetroArch/.retroarch/cores/atari800_libretro.so": {
       "sha256": "da823b2cbf5258e7b92feeab4d87f27a641ef05b8020ef35158fbd8d28955643",
@@ -1143,6 +1166,7 @@
         "fbalpha2012"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1151,7 +1175,7 @@
       ]
     },
     "RetroArch/.retroarch/cores/fbneo_libretro.so": {
-      "sha256": "6f9d9a104aeb3a9d73ac70a54d7e439d0c7f1f0cdf138a711a6c74d6772353be",
+      "sha256": "9566b91ee4f57a6f4bc6aa9e3a87ee5e0f6eb35ef16bfd5a6f3176aa064ac32c",
       "kind": "core",
       "names": [
         "fbneo"
@@ -1161,6 +1185,7 @@
         "fbneo"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1194,6 +1219,7 @@
         "flycast2021"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP"
@@ -1210,6 +1236,7 @@
         "flycast2024"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP"
@@ -1227,6 +1254,7 @@
         "flycast"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1580,6 +1608,7 @@
         "km_ludicrousn64_2k22_xtreme_amped"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1612,6 +1641,7 @@
         "km_parallel_n64_xtreme_amped_turbo"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1685,6 +1715,7 @@
         "mame2003_plus"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1875,6 +1906,7 @@
       "status": "no recipe",
       "recipes": [],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -1986,6 +2018,7 @@
         "pcsx_rearmed"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -2341,24 +2374,19 @@
       ]
     },
     "RetroArch/.retroarch/cores/superwhizkid_libretro.so": {
-      "sha256": "d1356cb87e598b8f9881f6e7cb68ce22706c4e1f750dc2168a38b2672c9d3c1d",
+      "sha256": "3a4dddd8557c817d1c2a58310601ca413b72da36aa1e1f8a8271b6e4e085471a",
       "kind": "core",
       "names": [
         "superwhizkid"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "superwhizkid"
       ],
       "families": [
         "MIYOO_A30",
         "MIYOO_MINI_FAMILY"
-      ],
-      "pin": {
-        "recipe": "superwhizkid",
-        "url": "https://github.com/ryanmsartor/superwhizkid.git",
-        "commit": "dd5c007bcf6cb0ad2301ca733d0c59e9cdf1d968"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores/swanstation_libretro.so": {
       "sha256": "f7cb499f80fc63dbe02dbc5a01f19932bb28f247dbd882bac9b6e88bd4a2f6f0",
@@ -2371,6 +2399,7 @@
         "standalone:swanstation-armhf-20260925"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP"
@@ -2569,6 +2598,7 @@
         "standalone:yabadabadoo-armhf-20261029"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_A30",
@@ -2605,6 +2635,7 @@
         "standalone:a5200-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2630,6 +2661,7 @@
         "ardens"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2657,6 +2689,7 @@
         "arduous"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2672,16 +2705,17 @@
       }
     },
     "RetroArch/.retroarch/cores64/armgba_libretro.so": {
-      "sha256": "042405958d335c33a38abdc1f155841d463d0cb12576205f47cab66577435581",
+      "sha256": "e693dfe4eb449d53e4910cf0733877521502352bba7997ce6db5179f71f5b8da",
       "kind": "core",
       "names": [
         "armgba"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "armgba"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2689,24 +2723,22 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "armgba",
-        "url": "https://github.com/MagnominusGit/armGBA.git",
-        "commit": "df6b2631291f249d54a00dd14f49bc893e438feb"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores64/armn64_libretro.so": {
-      "sha256": "480410fe1659963e03ea7eb05959bcbb13d999b596f94c9a5b3273858d73a42c",
+      "sha256": "a438fbd1d003d1c133c3e172a6375043e6d73f858b9c8ed90e84f65239d17cb9",
       "kind": "core",
       "names": [
         "armn64"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
+        "armn64",
+        "standalone:armn64-arm64-20261115",
         "standalone:armn64-arm64-20261120"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2714,42 +2746,34 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "standalone:armn64-arm64-20261120",
-        "url": "https://github.com/MagnominusGit/armN64.git",
-        "commit": "10141dbe40067bc9f96442a4d5bbfae4d9f1493f"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": {
-      "sha256": "1234833f6bc67e56ba04106e118f68695bac4c771ad146a1e9050ded99e9b5d4",
+      "sha256": "e62fcf11ddc6b737d4c71f2d6dd896b6592ee9fc0ee31ec27f20f2d7b9ffcc66",
       "kind": "core",
       "names": [
         "armnes_arcade"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
-        "armnes_arcade"
+        "armnes_arcade",
+        "standalone:armnes_arcade-arm64-20261117"
       ],
       "families": [],
-      "spare": true,
-      "pin": {
-        "recipe": "armnes_arcade",
-        "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "02baef18734a86ba41d2d52803e50f2dcc9837f9"
-      }
+      "spare": true
     },
     "RetroArch/.retroarch/cores64/armnes_libretro.so": {
-      "sha256": "48290519415aa83f6b85cc2419195bb632cb059402afa034d6aad9b7aa3b2008",
+      "sha256": "eed27fac8c20dfcc0d08495e39d959d10caa0774287b4c8d35b832cc83db0465",
       "kind": "core",
       "names": [
         "armnes"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "armnes"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2757,15 +2781,10 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "armnes",
-        "url": "https://github.com/MagnominusGit/armNES.git",
-        "commit": "f88b792d58ff616d00dc47a151c6aa646478992f"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores64/armsnes_libretro.so": {
-      "sha256": "e939f1fb0a802f591156d3326def5ebf34a87d8ffd6ba597c40dc02ff253db74",
+      "sha256": "6d3afffa2049c1e73f729d8173e4f749724e4acd97a76c28ed578ad3a0bf50a1",
       "kind": "core",
       "names": [
         "armsnes"
@@ -2775,6 +2794,7 @@
         "armsnes"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2782,15 +2802,7 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "url": "https://github.com/MagnominusGit/armSNES.git",
-        "commit": "0ae21af7e02755c70a466d0c40217b6114ee74a7",
-        "basis": "branch tip at the import, 2026-11-19T19:55Z",
-        "confidence": "likely",
-        "verified": false
-      },
-      "evidence": "armSNES 0.1a ('Ver S1.20') built with the same private LLVM toolchain as dosbox_pure (LLD, static libc++, .comment removed); upstream's v0.1a release is GCC; builder likely cobaltgit (Emu Inventory, nightly11-provenance-20261120.md in CFW/Spruce/docs/research/emulator-arch-inventory-20261111)"
+      ]
     },
     "RetroArch/.retroarch/cores64/atari800_libretro.so": {
       "sha256": "26ba26a525b0a44aa7ea3f716de94635e4d6f646070460d498b313b823a95634",
@@ -2803,6 +2815,7 @@
         "standalone:atari800-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2849,6 +2862,7 @@
         "bluemsx"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2878,6 +2892,7 @@
         "standalone:cap32-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2903,6 +2918,7 @@
         "standalone:chailove-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2928,6 +2944,7 @@
         "standalone:chimerasnes-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2953,6 +2970,7 @@
         "standalone:crocods-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -2991,6 +3009,7 @@
         "dosbox_pure"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3012,6 +3031,7 @@
         "standalone:easyrpg-arm64-20261118"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3037,6 +3057,7 @@
         "standalone:ecwolf-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3062,6 +3083,7 @@
         "fake08"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3082,6 +3104,7 @@
         "standalone:fbalpha2012-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3097,16 +3120,18 @@
       }
     },
     "RetroArch/.retroarch/cores64/fbneo_libretro.so": {
-      "sha256": "a95ba36668f1421ac09f1c43d4fabd62494ddcf2c67a9d793eeb4e792a8781d2",
+      "sha256": "779aefb28b51138b79d5bc9ef9c9bd98b7e4ff037204b35c1b76c3a2843c02fe",
       "kind": "core",
       "names": [
         "fbneo"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
+        "fbneo",
         "standalone:fbneo-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3114,12 +3139,7 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "standalone:fbneo-arm64-20250506",
-        "url": "https://github.com/libretro/FBNeo.git",
-        "commit": "87f78d3408c248b7bbfbcba2cffc5382b3060fa9"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores64/fceumm_libretro.so": {
       "sha256": "6431b35e902bf41921a6deddd1529621ff608ba26c55d4d6b98e919b5bc6b68d",
@@ -3132,6 +3152,7 @@
         "fceumm"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3165,6 +3186,7 @@
         "flycast2021"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3193,6 +3215,7 @@
         "flycast2024"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP",
@@ -3221,6 +3244,7 @@
         "standalone:flycast-libretro-t3"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP",
@@ -3245,6 +3269,7 @@
         "standalone:fmsx-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3270,6 +3295,7 @@
         "standalone:freechaf-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3295,6 +3321,7 @@
         "standalone:freeintv-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3321,6 +3348,7 @@
         "standalone:freej2me-plus-core-arm64-2c15b3c1"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3341,6 +3369,7 @@
         "standalone:fuse-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3366,6 +3395,7 @@
         "standalone:gamate-arm64-20261124"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3391,6 +3421,7 @@
         "standalone:gambatte-arm64-20261105"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3416,6 +3447,7 @@
         "standalone:gametank-libretro-1.0.3"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3454,6 +3486,7 @@
         "standalone:gearcoleco-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3479,6 +3512,7 @@
         "standalone:gearsystem-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3504,6 +3538,7 @@
         "standalone:genesis_plus_gx-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3542,6 +3577,7 @@
         "standalone:gloopy-arm64-20261011"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3567,6 +3603,7 @@
         "gme"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3588,6 +3625,7 @@
         "standalone:gpsp-arm64-20260921"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3613,6 +3651,7 @@
         "standalone:gw-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3638,6 +3677,7 @@
         "standalone:handy-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3663,6 +3703,7 @@
         "hatari"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3683,6 +3724,7 @@
         "km_ludicrousn64_2k22_xtreme_amped"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3724,6 +3766,7 @@
         "standalone:mame2003_plus-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3749,6 +3792,7 @@
         "standalone:mednafen_lynx-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3774,6 +3818,7 @@
         "standalone:mednafen_ngp-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3799,6 +3844,7 @@
         "mednafen_pce_fast"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3819,6 +3865,7 @@
         "standalone:mednafen_pcfx-arm64-20230110"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3844,6 +3891,7 @@
         "mednafen_supafaust"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3864,6 +3912,7 @@
         "standalone:mednafen_supergrafx-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3889,6 +3938,7 @@
         "mednafen_vb"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3909,6 +3959,7 @@
         "mednafen_wswan"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3929,6 +3980,7 @@
         "standalone:mgba-arm64-20261120"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3954,6 +4006,7 @@
         "standalone:mkxp-z-libretro-20260114"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -3994,6 +4047,7 @@
         "mupen64plus_next"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4015,6 +4069,7 @@
         "standalone:neocd-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4040,6 +4095,7 @@
         "standalone:nestopia-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4065,6 +4121,7 @@
         "np2kai"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4086,6 +4143,7 @@
         "standalone:o2em-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4144,6 +4202,7 @@
         "pcsx_rearmed"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4164,6 +4223,7 @@
         "standalone:picodrive-arm64-20261118"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4189,6 +4249,7 @@
         "standalone:pokedaisy-arm64-20261112"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4214,6 +4275,7 @@
         "standalone:pokedaisy-arm64-20261113"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4239,6 +4301,7 @@
         "standalone:pokedaisy-arm64-20261112"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4264,6 +4327,7 @@
         "pokemini"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4284,6 +4348,7 @@
         "standalone:potator-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4309,6 +4374,7 @@
         "standalone:prboom-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4334,6 +4400,7 @@
         "standalone:prosystem-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4359,6 +4426,7 @@
         "standalone:puae2021-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4398,6 +4466,7 @@
         "standalone:px68k-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4440,6 +4509,7 @@
         "standalone:quicknes-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4465,6 +4535,7 @@
         "race"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4511,6 +4582,7 @@
         "standalone:snes9x-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4536,6 +4608,7 @@
         "standalone:stella2014-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4551,16 +4624,17 @@
       }
     },
     "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": {
-      "sha256": "280fc1d33b2fb95b0ff33e470bc1e092261a61e5a9679cfc1d42fc0c949c29b1",
+      "sha256": "376c04f938496977554732a98703157b887f1f94c603feddf777172099c036b1",
       "kind": "core",
       "names": [
         "superwhizkid"
       ],
-      "status": "reproduces",
+      "status": "recipe",
       "recipes": [
         "superwhizkid"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4568,12 +4642,7 @@
         "OAKMOSS_A133P",
         "TRIMUI_A133P",
         "TRIMUI_SMART_PRO_S"
-      ],
-      "pin": {
-        "recipe": "superwhizkid",
-        "url": "https://github.com/ryanmsartor/superwhizkid.git",
-        "commit": "dd5c007bcf6cb0ad2301ca733d0c59e9cdf1d968"
-      }
+      ]
     },
     "RetroArch/.retroarch/cores64/swanstation_libretro.so": {
       "sha256": "b72a1c72254fe0d6be9f6890bad0c7011018ac5dcef0a7897d38809e107a3749",
@@ -4586,6 +4655,7 @@
         "standalone:swanstation-arm64-20260925"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4624,6 +4694,7 @@
         "tic80"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4644,6 +4715,7 @@
         "standalone:tyrquake-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4669,6 +4741,7 @@
         "standalone:uae4arm-lakka-rpi3-composite-20240502"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4707,6 +4780,7 @@
         "vecx"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4740,6 +4814,7 @@
         "standalone:vice_x64-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4765,6 +4840,7 @@
         "standalone:vice_xvic-arm64-20250506"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4790,6 +4866,7 @@
         "standalone:virtualjaguar-arm64-20260829"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "GKD_PIXEL2",
@@ -4841,6 +4918,7 @@
         "standalone:yabasanshiro-libretro"
       ],
       "families": [
+        "AISLPC",
         "ANBERNIC_RGXX",
         "DARKMOSS",
         "MIYOO_FLIP",
@@ -4881,19 +4959,34 @@
     },
     "armgba": {
       "files": 2,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/armgba_libretro.so": "other bytes",
+        "RetroArch/.retroarch/cores64/armgba_libretro.so": "other bytes"
+      }
     },
     "armnes": {
       "files": 2,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/armnes_libretro.so": "other bytes",
+        "RetroArch/.retroarch/cores64/armnes_libretro.so": "other bytes"
+      }
     },
     "armnes_arcade": {
       "files": 2,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "other bytes",
+        "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "other bytes"
+      }
     },
     "armsnes": {
       "files": 1,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/armsnes_libretro.so": "other bytes"
+      }
     },
     "ffmpeg": {
       "files": 1,
@@ -4916,37 +5009,31 @@
     },
     "standalone:armn64-arm64-20261115": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "RetroArch/.retroarch/cores64/armn64_libretro.so": "other bytes"
-      },
-      "by": [
-        "standalone:armn64-arm64-20261120"
-      ]
+      }
     },
     "standalone:armn64-arm64-20261120": {
       "files": 1,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/armn64_libretro.so": "other bytes"
+      }
     },
     "standalone:armnes_arcade-arm64-20261117": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "RetroArch/.retroarch/cores64/armnes_arcade_libretro.so": "other bytes"
-      },
-      "by": [
-        "armnes_arcade"
-      ]
+      }
     },
     "standalone:armnes_arcade-armhf-20261117": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "RetroArch/.retroarch/cores/armnes_arcade_libretro.so": "other bytes"
-      },
-      "by": [
-        "armnes_arcade"
-      ]
+      }
     },
     "standalone:atari800-arm64-20250506": {
       "files": 1,
@@ -4979,51 +5066,45 @@
     },
     "standalone:dsperate-a30": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "Emu/NDS/dsperate.a30": "other bytes"
-      },
-      "by": [
-        "standalone:dsperate-a30-v4.0.1"
-      ]
+      }
     },
     "standalone:dsperate-a30-v3.4.0": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "Emu/NDS/dsperate.a30": "other bytes"
-      },
-      "by": [
-        "standalone:dsperate-a30-v4.0.1"
-      ]
+      }
     },
     "standalone:dsperate-a30-v4.0.1": {
       "files": 1,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "Emu/NDS/dsperate.a30": "other bytes"
+      }
     },
     "standalone:dsperate-arm64": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "Emu/NDS/dsperate": "other bytes"
-      },
-      "by": [
-        "standalone:dsperate-arm64-v4.0.1"
-      ]
+      }
     },
     "standalone:dsperate-arm64-v3.4.0": {
       "files": 1,
-      "status": "replaced",
+      "status": "not shipped",
       "differ": {
         "Emu/NDS/dsperate": "other bytes"
-      },
-      "by": [
-        "standalone:dsperate-arm64-v4.0.1"
-      ]
+      }
     },
     "standalone:dsperate-arm64-v4.0.1": {
       "files": 1,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "Emu/NDS/dsperate": "other bytes"
+      }
     },
     "standalone:easyrpg-arm64-20261118": {
       "files": 1,
@@ -5043,7 +5124,10 @@
     },
     "standalone:fbneo-arm64-20250506": {
       "files": 1,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores64/fbneo_libretro.so": "other bytes"
+      }
     },
     "standalone:flycast-libretro-t3": {
       "files": 1,
@@ -5458,7 +5542,11 @@
     },
     "superwhizkid": {
       "files": 2,
-      "status": "match"
+      "status": "not shipped",
+      "differ": {
+        "RetroArch/.retroarch/cores/superwhizkid_libretro.so": "other bytes",
+        "RetroArch/.retroarch/cores64/superwhizkid_libretro.so": "other bytes"
+      }
     }
   }
 }
