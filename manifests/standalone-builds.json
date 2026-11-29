@@ -9470,7 +9470,7 @@
       }
     },
     "fbneo-armhf-20261125": {
-      "description": "FinalBurn Neo (libretro/FBNeo, non-commercial licence) as spruce ships it since 46845acd1 (cores/): Cores-spruce's 'Build fbneo' run 45540078550 at dd77d347f (2026-11-25 03:27Z, PR #19's core_ref 1f769447): libretro-super's `./libretro-fetch.sh fbneo`, a checkout of 1f769447 (the core embeds 'GIT1f769447f', 9 characters) and `./libretro-build.sh fbneo` with the HWCAP2_* defines the A30 sysroot lacks, unstripped, in Cores-spruce's armhf image.",
+      "description": "FinalBurn Neo (libretro/FBNeo, non-commercial licence) as spruce ships it since 46845acd1 (cores/): Cores-spruce's 'Build fbneo' run 45540078550 at dd77d347f (2026-11-25 03:27Z, PR #19's core_ref 1f769447): libretro-super's `./libretro-fetch.sh fbneo`, a checkout of 1f769447 (the core embeds 'GIT1f769447f', 9 characters) and `./libretro-build.sh fbneo` with the HWCAP2_* defines the A30 sysroot lacks (the run leaves it unstripped; spruce's copy is that output stripped, and --strip-unneeded and -s give the same bytes), in Cores-spruce's armhf image.",
       "source": {
         "url": "https://github.com/libretro/FBNeo.git",
         "commit": "1f769447fe0ffee8a983ba7878f036ed6d8a2c06",
@@ -9493,7 +9493,8 @@
         "files": [
           {
             "from": "/libretro-super/dist/unix/fbneo_libretro.so",
-            "to": "cores/fbneo_libretro.so"
+            "to": "cores/fbneo_libretro.so",
+            "strip": "--strip-unneeded"
           }
         ],
         "spruce": {
