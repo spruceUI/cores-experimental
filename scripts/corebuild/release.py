@@ -9,9 +9,6 @@ from pathlib import Path
 
 DEVICE_DIRS = {"arm64": "RetroArch/.retroarch/cores64", "armhf": "RetroArch/.retroarch/cores"}
 INFO_DIR = "RetroArch/.retroarch/info"
-# spruce's Saturn config selects these names on TrimUI devices.
-ALIASES = {("yabasanshiro", "arm64"): ("yabasanshiro_a133p_libretro.so",
-                                         "yabasanshiro_smartpros_libretro.so")}
 
 
 def column(variant: dict, board: str) -> str:
@@ -49,8 +46,6 @@ def bundle(results: Path, out: Path) -> dict:
             target.mkdir(parents=True, exist_ok=True)
             artifact = record["artifact"]["name"]
             shutil.copy2(source / artifact, target / artifact)
-            for alias in ALIASES.get((record["core"], variant["arch"]), ()):
-                shutil.copy2(source / artifact, target / alias)
             if record["metadata"]:
                 (root / INFO_DIR).mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source / record["metadata"]["name"], root / INFO_DIR / record["metadata"]["name"])

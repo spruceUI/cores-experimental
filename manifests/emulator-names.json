@@ -132,7 +132,7 @@
     },
     "scummvm": {
       "core": "scummvm",
-      "note": "SCUMMVM's default_emulator; every device's list offers only scummvm-standalone"
+      "note": "SCUMMVM's default_emulator until spruceOS 0a8405c67 (#2088, 2026-11-30), which set scummvm-standalone; every device's list offers only scummvm-standalone"
     },
     "scummvm-standalone": {
       "paths": [
@@ -150,7 +150,7 @@
       ]
     },
     "yabasanshiro-libretro": {
-      "unreached": "SATURN's default_emulator, left from before spruceOS da496b273 (2026-02-15), which renamed the menu options to yabasanshiro_libretro and made the SATURN branch strip only '_libretro'. Every device family has its own Emulator_* selection, so spruce never falls back to it; if it did, RetroArch would look for cores64/yabasanshiro-libretro_libretro.so, which spruce does not ship"
+      "unreached": "SATURN's default_emulator until spruceOS 0a8405c67 (#2088, 2026-11-30), which set yabasanshiro_libretro; left from before da496b273 (2026-02-15), which renamed the menu options and made the SATURN branch strip only '_libretro'. Every device family has its own Emulator_* selection, so spruce never fell back to it; if it had, RetroArch would have looked for cores64/yabasanshiro-libretro_libretro.so, which spruce never shipped"
     },
     "yabasanshiro-standalone-bios": {
       "paths": [

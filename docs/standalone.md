@@ -160,7 +160,7 @@ Whether the newest nightly still ships these bytes is each spruce wave's `record
 | `yabasanshiro-arm64` | `Emu/SATURN/yabasanshiro`, `lib64/` | match |
 | `yabasanshiro-arm64-pgo` | `Emu/SATURN/yabasanshiro`, `lib64/` of spruceOS `fcd5aca3d` (4.5.5, Development) | match, all four (run 44992120474): the 7 patches of the build spruce took. The executable had differed on GitHub only because the recipe had taken on 8 later Saturn patches; those are now `yabasanshiro-arm64-pgo-next` |
 | `yabasanshiro-arm64-pgo-next` | nothing yet: the Saturn fixes of 2026-10-16/17 (default prefs, analog axes, 3D-pad triggers, config and state dirs, save-and-quit, safe teardown) over `yabasanshiro-arm64-pgo` | not shipped |
-| `yabasanshiro-libretro` | `RetroArch/.retroarch/cores64/yabasanshiro_generic_libretro.so` of spruceOS `fcd5aca3d` (4.5.5, Development) | match |
+| `yabasanshiro-libretro` | `RetroArch/.retroarch/cores64/yabasanshiro_libretro.so` of spruceOS `0a8405c67` (Development; shipped as `yabasanshiro_generic_libretro.so` from `fcd5aca3d`, 4.5.5) | match |
 | `mupen64plus-arm64-gliden64-ovl` | `Emu/N64/mupen64plus/mupen64plus-video-GLideN64.so` of spruceOS `f21a6faa5` (4.5.5, Development) | match |
 | `mupen64plus-arm64-20260404`, `mupen64plus-arm64` | `Emu/N64/mupen64plus/`: frontend, core, audio, input and RSP plugins from the first, video plugins and overlay settings from the second | match |
 | `mupen64plus-a30` | `Emu/N64/mupen64plus-a30/` | match |
@@ -175,7 +175,7 @@ Whether the newest nightly still ships these bytes is each spruce wave's `record
 | `xroar` | `Emu/COCO/xroar` of spruceOS `7592638d0` | one byte off (run 44992112346): with SDL2 2.26.5 built into `/usr` (`--disable-rpath`), as the original machine had, only the suffix of a local symbol differs (`__PRETTY_FUNCTION__.33467` vs `.33461`: six more declarations in the original's `ui_sdl2.c`) |
 | `gvu-arm64`, `gvu-a30` | `Emu/MEDIA/bin64/gvu`, `bin32/gvu` of spruceOS `7592638d0` | match (runs 44440415230, 44440434774) |
 | `pokedaisy-{arm64,armhf}-20261112`, `-20261113` | `RetroArch/.retroarch/cores{64,}/pokedaisy_{ds,gbc}` (11-12) and `pokedaisy_gba` (11-13) of spruceOS `7592638d0` | match, all six (runs 44571273959, 44571303318, 44571331513, 44571360523): Cores-spruce runs 43141364046 and 43467900814 at pokedaisy-lr 7af02b6, armGBA b1c4a69 / 4bd15f1, with the tree owned by the runner's uid as there |
-| `yabasanshiro-libretro-trimui` | `RetroArch/.retroarch/cores64/yabasanshiro_a133p_libretro.so`, `yabasanshiro_libretro.so` of spruceOS `7592638d0` | differs, as known: TrimUI's own changes (no libchdr, no Musashi) are not published; NEEDED list and compiler match (run 44567232442) |
+| `yabasanshiro-libretro-trimui` | `RetroArch/.retroarch/cores64/yabasanshiro_a133p_libretro.so`, `yabasanshiro_libretro.so` of spruceOS `7592638d0`; both retired in `0a8405c67` (#2088) | differs, as known: TrimUI's own changes (no libchdr, no Musashi) are not published; NEEDED list and compiler match (run 44567232442) |
 | `mupen64plus-pow2` | `Emu/N64/pow2/mupen64plus`, `data/` of spruceOS `7592638d0` | `data/` matches; the executable has the same code, data and build ID, and differs only in four linker veneer names (run 44447436936) |
 | `armn64-arm64-20261115`, `armnes_arcade-{arm64,armhf}-20261117` | `cores64/armn64_libretro.so`, `cores{64,}/armnes_arcade_libretro.so` of spruceOS `d7ce3dc52` (Cores-spruce's 11-18 'Build All Cores (3/3 — Custom)' run 44392754831: armN64 49d1298c, armNES 13f04b0b) | match, all three (runs 44693682545, 44693686345, 44693689950) |
 | `dsperate-a30-v3.4.0` | `Emu/NDS/dsperate.a30` of spruceOS `504e78012` (DSperate-spruce 0610b1fa2's A30 run) | match (run 44693693813) |
@@ -270,7 +270,8 @@ the research records `20261013-1113-yabasanshiro-rbgfix` and
 `20261013-1351-saturn-sa-pgo-rbgfix` (outside this repository); these recipes
 rebuild them.
 
-- **`yabasanshiro-libretro`**: `RetroArch/.retroarch/cores64/yabasanshiro_generic_libretro.so`.
+- **`yabasanshiro-libretro`**: `RetroArch/.retroarch/cores64/yabasanshiro_libretro.so` (named
+  `yabasanshiro_generic_libretro.so` until spruceOS `0a8405c67`).
   libretro/yabause `f448097` plus two mails that recreate commit `892985a4`, so the
   core reports `v3.4.2 892985a`:
   - the GLES 3.1/3.2 entry points the libretro build declared but never
@@ -309,16 +310,20 @@ profile of a function whose code changed after training: `context_reset`,
 generator's `init` and `update` in the standalone. The other
 `-Wcoverage-mismatch` warnings are line shifts, whose profiles GCC still uses.
 
-## Saturn on the Pixel 2: three cores
+## Saturn on the Pixel 2
 
-The Pixel 2's Saturn option (spruceOS 32e36c798, 2026-02-15) selects `cores64/yabasanshiro_libretro.so`, a file
-three builds compete for:
+The Pixel 2's Saturn option (spruceOS 32e36c798, 2026-02-15) selects `cores64/yabasanshiro_libretro.so`. Since
+spruceOS `0a8405c67` (#2088, 2026-11-30) spruce ships its generic core under that name, and TwigUI-Next still
+writes its own build over it:
 
 | core | where it comes from | pin | here |
 |---|---|---|---|
-| spruce's card file (shipped) | TrimUI's own build (raymanfeng, Linaro GCC 7.5, tg5040 SDK), via tenlevels' Brick paks; the stripped copy of `yabasanshiro_a133p` | libretro/yabause 7513c8459 plus TrimUI's unpublished changes | `yabasanshiro-libretro-trimui`: builds, differs as known. It links TrimUI's PowerVR libraries and `libtmenu`, so it cannot load on the Pixel 2 |
+| spruce's card file (from `0a8405c67`) | spruce's generic core, on every other 64-bit device since 2026-10-13 | libretro/yabause f448097, T3 PGO | `yabasanshiro-libretro`: reproduces. It loaded and ran on the lab Pixel 2 on 2026-10-18 (51-52 % game speed in one race). It fits there: glibc 2.33 against 2.41, ARMv8.0-safe atomics, GLES 3.1 against the default libmali g29p1 driver's 3.2 (Panfrost is opt-in) |
+| spruce's card file (until `0a8405c67`, retired) | TrimUI's own build (raymanfeng, Linaro GCC 7.5, tg5040 SDK), via tenlevels' Brick paks; the stripped copy of `yabasanshiro_a133p` | libretro/yabause 7513c8459 plus TrimUI's unpublished changes | `yabasanshiro-libretro-trimui`: builds, differs as known. It links TrimUI's PowerVR libraries and `libtmenu`, so it could not load on the Pixel 2 |
 | TwigUI-Next's card file | TwigUI-Next 1.2.0 (twig-base 0d4954c435) builds `yabasanshiro-lr` and writes it over spruce's: 5b669a8c…, GCC 15.2 | libretro/yabause 39535a6 with its `01-optimization.patch`, `FORCE_GLES=1` | built with TwigUI-Next's own toolchain, not here: B412 (salusa, 2026-11-19, `scripts/build_mt yabasanshiro-lr` at 0d4954c435) reproduced it byte for byte (record `devices/builds/20261119-1042-twigui-next-mpv-yaba-repro`) |
-| recommended | spruce's generic core, on every other 64-bit device since 2026-10-13 | libretro/yabause f448097, T3 PGO | `yabasanshiro-libretro`: reproduces. On paper it fits the Pixel 2 (glibc 2.33 against 2.41, GLES 3.1 against Panfrost's, ARMv8.0-safe atomics); untested there |
+
+TwigUI-Next is to take spruce's file unless a bench on the Pixel 2 shows it clearly slower than 5b669a8c (user,
+2026-11-30; `CFW/Spruce/docs/research/saturn-one-core-20261130/FINDINGS.md` in the wrapper).
 
 ## OpenBOR standalones (DCurrent and LNS)
 

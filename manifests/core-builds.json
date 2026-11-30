@@ -3347,33 +3347,6 @@
         "repo_path": "metadata/yabadabadoo/spruceos-d14cdbefe.info"
       }
     },
-    "yabasanshiro": {
-      "source": {
-        "url": "https://github.com/libretro/yabause.git",
-        "commit": "f448097b69a6037246a08e9dc09eabaa420d7893",
-        "requested_ref": "refs/heads/yabasanshiro"
-      },
-      "targets": [
-        "arm64"
-      ],
-      "build": {
-        "artifact_name": "yabasanshiro_libretro.so",
-        "driver": "direct-make",
-        "make_args": [
-          "FORCE_GLES=1"
-        ],
-        "make_subdir": "yabause/src/libretro",
-        "output_path": "yabause/src/libretro/yabasanshiro_libretro.so",
-        "platforms": {
-          "arm64": "arm64"
-        },
-        "source_dir": "yabasanshiro"
-      },
-      "metadata": {
-        "artifact_name": "yabasanshiro_libretro.info",
-        "source_path": "/libretro-super/dist/info/yabasanshiro_libretro.info"
-      }
-    },
     "puae": {
       "source": {
         "url": "https://github.com/libretro/libretro-uae.git",

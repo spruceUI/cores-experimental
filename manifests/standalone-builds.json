@@ -1393,7 +1393,7 @@
       }
     },
     "yabasanshiro-libretro": {
-      "description": "yabasanshiro libretro core: RetroArch/.retroarch/cores64/yabasanshiro_generic_libretro.so on every 64-bit device from spruceOS 4.5.5. libretro/yabause f448097 with the GLES 3.1/3.2 entry-point and compute-shader RBG fixes (recreated as commit 892985a4) and the AArch64 dynarec fix without the 2020 -O1 pragma, built with the tg5050 SDK's GCC 10.3, LTO and PGO. A recipe here because the core catalog builds every core in its own image and takes no PGO profile",
+      "description": "yabasanshiro libretro core: RetroArch/.retroarch/cores64/yabasanshiro_libretro.so on every 64-bit device (spruceOS 4.5.5 to 0a8405c67 named it yabasanshiro_generic_libretro.so). libretro/yabause f448097 with the GLES 3.1/3.2 entry-point and compute-shader RBG fixes (recreated as commit 892985a4) and the AArch64 dynarec fix without the 2020 -O1 pragma, built with the tg5050 SDK's GCC 10.3, LTO and PGO. A recipe here because the core catalog builds every core in its own image and takes no PGO profile",
       "source": {
         "url": "https://github.com/libretro/yabause.git",
         "commit": "f448097b69a6037246a08e9dc09eabaa420d7893",
@@ -1441,11 +1441,11 @@
         "files": [
           {
             "from": "/build/out/yabasanshiro_libretro.so",
-            "to": "yabasanshiro_generic_libretro.so"
+            "to": "yabasanshiro_libretro.so"
           }
         ],
         "spruce": {
-          "yabasanshiro_generic_libretro.so": "RetroArch/.retroarch/cores64/yabasanshiro_generic_libretro.so"
+          "yabasanshiro_libretro.so": "RetroArch/.retroarch/cores64/yabasanshiro_libretro.so"
         }
       },
       "needed": {
@@ -1460,10 +1460,10 @@
         "forbidden": []
       },
       "shipped": {
-        "spruceos": "fcd5aca3d",
-        "note": "spruceOS Development (merged in #1873); built first as rbgfix-t3-o3-generic-lto-fix-nopragma-pgo-all-boot in the Saturn research record 20261013-1113-yabasanshiro-rbgfix",
+        "spruceos": "0a8405c67",
+        "note": "spruceOS Development: shipped as cores64/yabasanshiro_generic_libretro.so from fcd5aca3d (#1873), renamed in 0a8405c67 (#2088) with the same bytes; built first as rbgfix-t3-o3-generic-lto-fix-nopragma-pgo-all-boot in the Saturn research record 20261013-1113-yabasanshiro-rbgfix",
         "files": {
-          "yabasanshiro_generic_libretro.so": "454f2e5977d8b70aaba9e6b8cd67541edc65c81474d1908dfb92008e289af601"
+          "yabasanshiro_libretro.so": "454f2e5977d8b70aaba9e6b8cd67541edc65c81474d1908dfb92008e289af601"
         }
       }
     },
@@ -5230,6 +5230,10 @@
         "differs": {
           "yabasanshiro_a133p_libretro.so": "TrimUI built a locally changed 7513c8459 tree: no libchdr (CHD, FLAC, zlib, Huffman) and no Musashi, which this commit's Makefile always builds, and much more inlining; the same compiler, SDK and link order give 1,943,232 B against 1,517,256 (run 44567232442). The changes are not published",
           "yabasanshiro_libretro.so": "TrimUI built a locally changed 7513c8459 tree: no libchdr (CHD, FLAC, zlib, Huffman) and no Musashi, which this commit's Makefile always builds, and much more inlining; the same compiler, SDK and link order give 1,943,232 B against 1,517,256 (run 44567232442). The changes are not published; this copy is also stripped"
+        },
+        "retired": {
+          "yabasanshiro_a133p_libretro.so": "spruceOS 0a8405c67 (2026-11-30, #2088) removed TrimUI's PowerVR builds; the generic core took the name yabasanshiro_libretro.so",
+          "yabasanshiro_libretro.so": "spruceOS 0a8405c67 (2026-11-30, #2088) removed TrimUI's PowerVR builds; the generic core took the name yabasanshiro_libretro.so"
         }
       }
     },

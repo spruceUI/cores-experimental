@@ -249,7 +249,7 @@ class ReleaseTest(unittest.TestCase):
         self.add(record("broken", "max-arm64-cortex-a53", "arm64", ["a133p"], status="failed"))
         summary = release.bundle(self.results, self.tmp / "bundles")
         a133p = self.tmp / "bundles/a133p-max/RetroArch/.retroarch"
-        self.assertTrue((a133p / "cores64/yabasanshiro_a133p_libretro.so").is_file())
+        self.assertTrue((a133p / "cores64/yabasanshiro_libretro.so").is_file())
         self.assertTrue((a133p / "info/yabasanshiro_libretro.info").is_file())
         self.assertTrue((self.tmp / "bundles/universal-max/RetroArch/.retroarch/cores/np2kai_libretro.so").is_file())
         self.assertEqual(summary["a133p-max"]["broken"]["arm64"]["status"], "failed")
