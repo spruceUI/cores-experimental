@@ -13,6 +13,7 @@ upstream has fixed the problem.
 | flycast | `flycast/lzma-hwcap2-guards.patch` | guards `HWCAP2_*` names missing from the A30 sysroot | armhf |
 | flycast2021, flycast2024 | `sigsegv-handler-repair.patch` | resumes a SIGSEGV that was sent (`si_code <= 0`), not caused by a fault; stock v1.2/v2.4 die two seconds into content on TrimUI devices ([diagnosis](https://github.com/spruceUI/spruceOS/commit/c0d8676cb)) | arm64 |
 | flycast2024 | `flycast2024/fog-r8-internalformat.patch` | backports upstream 130675aae (#1886): fog renders wrong on GLES3 | arm64 |
+| flycast2021, flycast2024 | `library-name.patch` | reports `library_name` "Flycast 2021" / "Flycast 2024" instead of "Flycast", the names spruce's `core_mappings.sh` uses, so RetroArch keeps their states, saves and configs apart from the main core's | arm64, armhf |
 | km_ludicrousn64_2k22_xtreme_amped | `km_ludicrousn64_2k22_xtreme_amped/makefile-fcommon.patch` | builds with `-fcommon`: its C sources still define tentative globals in several files, which GCC 10+ rejects (armhf link) | arm64, armhf |
 | km_ludicrousn64_2k22_xtreme_amped | `km_ludicrousn64_2k22_xtreme_amped/arm64-dynarec-build-fixes.patch` | the aarch64 dynarec as committed does not compile: restores a dropped `#endif`, flushes `ptr` (no separate RX mapping) and stores `reg` where a rename left `tr` | arm64, armhf |
 | km_ludicrousn64_2k22_xtreme_amped | `km_ludicrousn64_2k22_xtreme_amped/shaderutils-include-string.patch` | adds the `#include <string>` GLideN64's ShaderUtils.h needs | arm64, armhf |

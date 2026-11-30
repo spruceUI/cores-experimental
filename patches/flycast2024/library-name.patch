@@ -1,0 +1,12 @@
+diff --git a/shell/libretro/libretro.cpp b/shell/libretro/libretro.cpp
+--- a/shell/libretro/libretro.cpp
++++ b/shell/libretro/libretro.cpp
+@@ -2367,7 +2367,7 @@
+ 
+ void retro_get_system_info(struct retro_system_info *info)
+ {
+-   info->library_name = "Flycast";
++   info->library_name = "Flycast 2024";
+ #ifndef GIT_VERSION
+ #define GIT_VERSION "undefined"
+ #endif

@@ -941,11 +941,17 @@
           "arm64": [
             {
               "patch": "patches/flycast2021/sigsegv-handler-repair.patch"
+            },
+            {
+              "patch": "patches/flycast2021/library-name.patch"
             }
           ],
           "armhf": [
             {
               "patch": "patches/flycast2021/sigsegv-handler-repair.patch"
+            },
+            {
+              "patch": "patches/flycast2021/library-name.patch"
             }
           ]
         }
@@ -996,6 +1002,9 @@
             },
             {
               "patch": "patches/flycast2024/fog-r8-internalformat.patch"
+            },
+            {
+              "patch": "patches/flycast2024/library-name.patch"
             }
           ],
           "armhf": [
@@ -1008,6 +1017,9 @@
             {
               "patch": "patches/flycast/lzma-hwcap2-guards.patch",
               "submodule": "core/deps/libchdr"
+            },
+            {
+              "patch": "patches/flycast2024/library-name.patch"
             }
           ]
         }
