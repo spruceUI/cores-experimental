@@ -318,12 +318,12 @@ writes its own build over it:
 
 | core | where it comes from | pin | here |
 |---|---|---|---|
-| spruce's card file (from `0a8405c67`) | spruce's generic core, on every other 64-bit device since 2026-10-13 | libretro/yabause f448097, T3 PGO | `yabasanshiro-libretro`: reproduces. It loaded and ran on the lab Pixel 2 on 2026-10-18 (51-52 % game speed in one race). It fits there: glibc 2.33 against 2.41, ARMv8.0-safe atomics, GLES 3.1 against the default libmali g29p1 driver's 3.2 (Panfrost is opt-in) |
+| spruce's card file (from `0a8405c67`) | spruce's generic core, on every other 64-bit device since 2026-10-13 | libretro/yabause f448097, T3 PGO | `yabasanshiro-libretro`: reproduces. It loaded and ran on the lab Pixel 2 on 2026-10-18 (51-52 % game speed in one race) and on TwigUI-Next 1.2.0 on 2026-11-30 (Sega Rally, 30.66 presented fps over two runs). It fits there: glibc 2.33 against 2.41, ARMv8.0-safe atomics, GLES 3.1 against the default libmali g29p1 driver's 3.2 (Panfrost is opt-in) |
 | spruce's card file (until `0a8405c67`, retired) | TrimUI's own build (raymanfeng, Linaro GCC 7.5, tg5040 SDK), via tenlevels' Brick paks; the stripped copy of `yabasanshiro_a133p` | libretro/yabause 7513c8459 plus TrimUI's unpublished changes | `yabasanshiro-libretro-trimui`: builds, differs as known. It links TrimUI's PowerVR libraries and `libtmenu`, so it could not load on the Pixel 2 |
-| TwigUI-Next's card file | TwigUI-Next 1.2.0 (twig-base 0d4954c435) builds `yabasanshiro-lr` and writes it over spruce's: 5b669a8c…, GCC 15.2 | libretro/yabause 39535a6 with its `01-optimization.patch`, `FORCE_GLES=1` | built with TwigUI-Next's own toolchain, not here: B412 (salusa, 2026-11-19, `scripts/build_mt yabasanshiro-lr` at 0d4954c435) reproduced it byte for byte (record `devices/builds/20261119-1042-twigui-next-mpv-yaba-repro`) |
+| TwigUI-Next's card file | TwigUI-Next 1.2.0 (twig-base 0d4954c435) builds `yabasanshiro-lr` and writes it over spruce's: 5b669a8c…, GCC 15.2 | libretro/yabause 39535a6 with its `01-optimization.patch`, `FORCE_GLES=1` | built with TwigUI-Next's own toolchain, not here: B412 (salusa, 2026-11-19, `scripts/build_mt yabasanshiro-lr` at 0d4954c435) reproduced it byte for byte (record `devices/builds/20261119-1042-twigui-next-mpv-yaba-repro`). On 2026-11-30 it crashed (SIGSEGV) about 36 s into both bench runs, right after the game set its geometry, with the same options and BIOS the generic core ran with |
 
-TwigUI-Next is to take spruce's file unless a bench on the Pixel 2 shows it clearly slower than 5b669a8c (user,
-2026-11-30; `CFW/Spruce/docs/research/saturn-one-core-20261130/FINDINGS.md` in the wrapper).
+TwigUI-Next is to take spruce's file (user, 2026-11-30). The bench that was to decide it (TwigUI-Next 1.2.0, libmali
+g29p1, compute RBG on) ran the generic core and saw 5b669a8c crash; the record is `devices/builds/20261130-1300-bench-rk3326-pixel2-d3r2` in the spruce wrapper.
 
 ## OpenBOR standalones (DCurrent and LNS)
 
