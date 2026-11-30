@@ -162,7 +162,7 @@ class RecipeTest(unittest.TestCase):
 
     def test_special_recipes(self):
         self.assertIn("/usr/bin/gmake -f Makefile.libretro", self.render("picodrive", "armhf"))
-        self.assertIn("MAKEFLAGS='-- GIT_VERSION=9d7716aa2 GIT_DATE=260503 HIDE=' ./libretro-build.sh fbneo",
+        self.assertIn("MAKEFLAGS='-- GIT_VERSION=1f769447f GIT_DATE=261124 HIDE=' ./libretro-build.sh fbneo",
                       self.render("fbneo", "arm64"))
         self.assertIn("apply -p4 --check", self.render("flycast", "armhf"))
         self.assertIn("timeout 300 qemu-arm /tmp/smoke-loader", self.render("np2kai", "armhf"))
