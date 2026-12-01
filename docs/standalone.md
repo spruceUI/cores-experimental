@@ -341,7 +341,10 @@ compiler wrapper and host-tool steps, so it should need glibc 2.31 and the same 
 `libdl` (it opens libcurl at run time) and `libEGL`.
 It takes pirry's release flags (`-O3 -mcpu=cortex-a35 -fno-strict-aliasing`, LTO), turns OpenAL off as spruce's builds
 do, and applies only `fix-libpng-neon.patch`: the tree already has the libchdr target fix, and nlohmann/json is
-pinned by its tag. None of spruce's Saturn fixes are in it. Not built or run yet; the card paths are placeholders.
+pinned by its tag. It also compiles with `-DEGL_NO_X11`: focal's EGL headers (libglvnd 1.3.1) include `X11/Xlib.h`
+unless told not to, while trixie's (1.7) need `USE_X11`, and Xlib's `None` macro breaks nanogui's `textbox.h`, which
+pirry's `MenuScreen.h` includes after `ygl.h`. None of spruce's Saturn fixes are in it. Not run yet; the card paths
+are placeholders.
 
 ## OpenBOR standalones (DCurrent and LNS)
 
