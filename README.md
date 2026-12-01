@@ -112,6 +112,8 @@ Docker 29) names images by another digest, so there the image is also tagged
 - flycastrophe ([Helaas/Flycastrophe](https://github.com/Helaas/Flycastrophe) 0.4.0, `74e60f16`: Flycast's
   libretro core with Deadcast's speed work, arm64 and GLES 3 only) is a preliminary recipe: built as its README
   says, without the Leaf package's PGO profile, and not yet run on a device. Its `.info` is Flycastrophe-pak's.
+  It passes the load test (run 46590060792), but the test process then aborts at exit (`std::terminate` after
+  `retro_deinit`, with no content loaded): check RetroArch's core unload on a device.
   The standalone recipe `flycastrophe-libretro-t3` builds the same source the way `flycast-libretro-t3` builds
   spruce's Flycast core (Arm's GNU Toolchain 10.3, glibc 2.33).
   The Saturn counterpart is the standalone `yabasanshiro-pirry` ([notes](docs/standalone.md#yabasanshiro-pirry-preliminary)).
