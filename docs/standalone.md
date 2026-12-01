@@ -72,7 +72,7 @@ from pinned parts (`Dockerfile.standalone.<name>`, loaded by `manifests/toolchai
 | `standalone-miyoomini` | `vtree-mini` | `aemiii91/miyoomini-toolchain`, by the digest its `latest` tag has had since 2026-01-20 |
 | `standalone-azahar` | `azahar-libretro` | ArkOS's Debian trixie build chroot as an amd64 cross toolchain: the dated image and snapshot.debian.org of 2026-10-27, clang 19, and trixie's arm64 glibc, libstdc++ and binutils |
 | `standalone-xroar` | `xroar` | native arm64 Debian buster, run under qemu: the dated `buster-20240612` image and `snapshot.debian.org` of that day, with buster's own gcc-8 8.3.0-6, which the binary's banner names |
-| `standalone-trixie` | `yabasanshiro-pirry-darkos-v1.6.4` | native arm64 Debian trixie, run under qemu on GitHub: the dated `trixie-20261123` image and `snapshot.debian.org` of 2026-11-27 (13.8), gcc-14 14.2.0-19, binutils 2.44, CMake 3.31.6, glibc 2.41, and the packages yabasanshiro-pirry's README installs (built as B452 in the richese Lima VM) |
+| `standalone-trixie` | `yabasanshiro-pirry-darkos-v1.6.4` | nothing: pirry's own v1.6.4 dArkOS binary, outside spruceOS | built from the clone, it differed (B453, record `20261201-0123-ce-yabasanshiro-pirry-v164` in the spruce wrapper) at the same size: the release's `GIT_SHA1` is `GITDIR-NOTFOUND` (built from a tree without `.git`), ours was the commit hash, and 42 of 7,102 functions inlined differently. The recipe now moves `.git` away before CMake |
 | `standalone-gvu-arm64`, `-a30` | `gvu-arm64`, `gvu-a30` | Sundownersport/GVU's GHCR builder images (`gvu-builder-brick`, `gvu-builder-a30`, created 2026-04-11), which its workflow says can no longer be rebuilt: their `debian:bullseye-20260406` base by digest and their apt install from `snapshot.debian.org` at 2026-04-11 19:00 UTC (GCC 10.2.1-6cross1, binutils 2.35.2) |
 | `standalone-mupen64plus-pow2` | `mupen64plus-pow2` | plain focal, with `gcc-10-aarch64-linux-gnu` (the `gcc-10-cross` source package, focal `6ubuntu6`) instead of the default gcc-9 cross: the shipped binary's GCC banner and its statically linked libgcc's build path both name that package |
 | `cores-spruce-arm64`, `-armhf` | the 30 recipes that repeat a Cores-spruce run (`pokedaisy-*`, `picodrive-*`, `easyrpg-*`, `armn64-*`, `armnes_arcade-*`, `gamate-*`, `mgba-*`, `freej2me-plus-core-*` and more) | not rebuilt: Cores-spruce's own core images (its `build-docker.yml` run 36087575366 at 871d60759, 2026-09-25; Ubuntu 20.04 with the GCC 9.4 aarch64 cross, and the A30 buildroot GCC 13.2), copied from its release and retagged, because its core builds ran in them |
@@ -164,7 +164,7 @@ Whether the newest nightly still ships these bytes is each spruce wave's `record
 | `yabasanshiro-arm64-pgo-next` | nothing yet: the Saturn fixes of 2026-10-16/17 (default prefs, analog axes, 3D-pad triggers, config and state dirs, save-and-quit, safe teardown) over `yabasanshiro-arm64-pgo` | not shipped |
 | `yabasanshiro-pirry` | nothing: preliminary ([yabasanshiro-pirry](#yabasanshiro-pirry-preliminary)) | built (run 46591355818): needs glibc 2.29 and only libraries the devices have or `lib64/` ships; not run on a device |
 | `yabasanshiro-pirry-darkos-v1.6.4` | nothing: pirry's own v1.6.4 dArkOS binary, outside spruceOS | differs (B453, 2026-12-01; record `20261201-0123-ce-yabasanshiro-pirry-v164` in the spruce wrapper): the same size, sections and banner, every fetched dependency at its pin, but `.text` is 1,952 B larger: 42 of 7,102 functions differ, by inlining decisions (e.g. `std::string` construction) in pirry's menu and input code, nanogui and stb_image |
-| `yabasanshiro-pirry-darkos-v1.6.3` | nothing: the control, pirry's v1.6.3 dArkOS binary, whose source commit predates its upload | not built yet |
+| `yabasanshiro-pirry-darkos-v1.6.3` | nothing: the control, pirry's v1.6.3 dArkOS binary, whose source commit predates its upload | built from the clone, it differed the same way (B454, `20261201-0150-ce-yabasanshiro-pirry-v163`) |
 | `yabasanshiro-libretro` | `RetroArch/.retroarch/cores64/yabasanshiro_libretro.so` of spruceOS `0a8405c67` (Development; shipped as `yabasanshiro_generic_libretro.so` from `fcd5aca3d`, 4.5.5) | match |
 | `mupen64plus-arm64-gliden64-ovl` | `Emu/N64/mupen64plus/mupen64plus-video-GLideN64.so` of spruceOS `f21a6faa5` (4.5.5, Development) | match |
 | `mupen64plus-arm64-20260404`, `mupen64plus-arm64` | `Emu/N64/mupen64plus/`: frontend, core, audio, input and RSP plugins from the first, video plugins and overlay settings from the second | match |
@@ -354,6 +354,10 @@ sha256 `4c73fc9b…`) in `standalone-trixie`: native trixie arm64 with gcc-14 14
 glibc 2.41, the source at `/build/release-164-2711` (the binary's RUNPATH), and the README's release line verbatim.
 The binary holds no build date. It was uploaded at 23:44 UTC on 2026-11-27, before the tag's commit (00:12 UTC the
 next day), so a match also shows the tag is the tree that was built.
+
+The binaries hold `GITDIR-NOTFOUND` where yabause's CMake puts the git revision (`GIT_SHA1` in `config.h`): pirry builds
+from a copy of the tree without `.git`. Built from a clone, the revision string differs, `.rodata` shifts, and LTO's
+inliner decides 42 functions differently at the same file size, so both recipes move `.git` away first.
 
 ## OpenBOR standalones (DCurrent and LNS)
 
