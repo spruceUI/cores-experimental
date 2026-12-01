@@ -400,6 +400,18 @@
         "size": 266134135
       },
       "dockerfile": "Dockerfile.standalone.ctng65.v2"
+    },
+    "standalone-trixie": {
+      "image": "cores-standalone-trixie:v1",
+      "image_id": "sha256:5173c51e8237567e373e31a671b462b71453bec22409112ae4006307d1d7812b",
+      "host_cc": "aarch64-linux-gnu",
+      "platform": "linux/arm64",
+      "archive": {
+        "name": "cores-standalone-trixie-v1.tar.gz",
+        "sha256": "f6022ac48751de8d2c8b53dade8843ce0c7ea230079bf061e7f31b6de69c05bf",
+        "size": 403782449
+      },
+      "dockerfile": "Dockerfile.standalone.trixie"
     }
   }
 }
