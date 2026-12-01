@@ -163,8 +163,8 @@ Whether the newest nightly still ships these bytes is each spruce wave's `record
 | `yabasanshiro-arm64-pgo` | `Emu/SATURN/yabasanshiro`, `lib64/` of spruceOS `fcd5aca3d` (4.5.5, Development) | match, all four (run 44992120474): the 7 patches of the build spruce took. The executable had differed on GitHub only because the recipe had taken on 8 later Saturn patches; those are now `yabasanshiro-arm64-pgo-next` |
 | `yabasanshiro-arm64-pgo-next` | nothing yet: the Saturn fixes of 2026-10-16/17 (default prefs, analog axes, 3D-pad triggers, config and state dirs, save-and-quit, safe teardown) over `yabasanshiro-arm64-pgo` | not shipped |
 | `yabasanshiro-pirry` | nothing: preliminary ([yabasanshiro-pirry](#yabasanshiro-pirry-preliminary)) | built (run 46591355818): needs glibc 2.29 and only libraries the devices have or `lib64/` ships; not run on a device |
-| `yabasanshiro-pirry-darkos-v1.6.4` | nothing: pirry's own v1.6.4 dArkOS binary, outside spruceOS | differs, natively in the richese Lima VM (B453 from the clone, B455 without `.git`; records `20261201-0123-ce-yabasanshiro-pirry-v164` and `20261201-0924-ce-yabasanshiro-pirry-nogit` in the spruce wrapper): the same size, sections, banner and strings, every fetched dependency at its pin, but `.text` is 1,952 B larger: 42 of 7,102 functions inline differently (e.g. `std::string` construction) in pirry's menu and input code, nanogui and stb_image. Both builds agree function for function |
-| `yabasanshiro-pirry-darkos-v1.6.3` | nothing: the control, pirry's v1.6.3 dArkOS binary, whose source commit predates its upload | differs the same way (B454 from the clone, B455 without `.git`), so v1.6.4's tag is not the cause |
+| `yabasanshiro-pirry-darkos-v1.6.4` | nothing: pirry's own v1.6.4 dArkOS binary, outside spruceOS | differs, as known: natively in the richese Lima VM (B453 from the clone, B455 without `.git`) and under qemu on GitHub (run 46680917335), the same bytes; records `20261201-0123-ce-yabasanshiro-pirry-v164` and `20261201-0924-ce-yabasanshiro-pirry-nogit` in the spruce wrapper): the same size, sections, banner and strings, every fetched dependency at its pin, but `.text` is 1,952 B larger: 42 of 7,102 functions inline differently (e.g. `std::string` construction) in pirry's menu and input code, nanogui and stb_image. Both builds agree function for function |
+| `yabasanshiro-pirry-darkos-v1.6.3` | nothing: the control, pirry's v1.6.3 dArkOS binary, whose source commit predates its upload | differs the same way, as known (B454, B455, run 46680923949), so v1.6.4's tag is not the cause |
 | `yabasanshiro-libretro` | `RetroArch/.retroarch/cores64/yabasanshiro_libretro.so` of spruceOS `0a8405c67` (Development; shipped as `yabasanshiro_generic_libretro.so` from `fcd5aca3d`, 4.5.5) | match |
 | `mupen64plus-arm64-gliden64-ovl` | `Emu/N64/mupen64plus/mupen64plus-video-GLideN64.so` of spruceOS `f21a6faa5` (4.5.5, Development) | match |
 | `mupen64plus-arm64-20260404`, `mupen64plus-arm64` | `Emu/N64/mupen64plus/`: frontend, core, audio, input and RSP plugins from the first, video plugins and overlay settings from the second | match |
@@ -357,7 +357,10 @@ next day), so a match also shows the tag is the tree that was built.
 
 The binaries hold `GITDIR-NOTFOUND` where yabause's CMake puts the git revision (`GIT_SHA1` in `config.h`): pirry builds
 from a copy of the tree without `.git`, so both recipes move `.git` away first. That fixed the string, not the 42
-functions. pirry's README builds in an arm64 chroot under QEMU user emulation on an x86 PC; the Lima builds ran natively.
+functions. Built under qemu on GitHub, as pirry's README builds (an arm64 chroot under QEMU user emulation on an x86
+PC), the recipes give the same bytes as in the Lima VM (runs 46680917335, 46680923949), and the headers the build
+reads are the same from trixie 13.0 to 13.8 but for comments. What differs is pirry's own build, its command or its
+tree, which the published source does not show: both recipes record it as `differs`.
 
 ## OpenBOR standalones (DCurrent and LNS)
 

@@ -1577,7 +1577,9 @@
         "files": {
           "yabasanshiro-pirry": "4c73fc9b3bb258c408cba7d59c6fc6e74f894e8f4508610c143efb9f3d659091"
         },
-        "unverified": true
+        "differs": {
+          "yabasanshiro-pirry": "the same size, sections, banner, .rodata strings, imports and RUNPATH, every fetched dependency at its pin, but .text is ~2 KB larger: 42 of 7102 functions inline differently (std::string construction and the like) in pirry's menu and input code, nanogui, stb_image and jsoncpp (B453/B455 natively in the richese Lima VM, CE run 46680917335 under qemu (6e605ea0 both)). The recipe reproduces itself natively and under qemu, and the headers the build reads are the same from trixie 13.0 to 13.8 but for comments, so pirry's own build differs (its command or tree), which the published source does not show"
+        }
       }
     },
     "yabasanshiro-pirry-darkos-v1.6.3": {
@@ -1625,7 +1627,9 @@
         "files": {
           "yabasanshiro-pirry": "d552c99b224413eb661c4b5b7eb0865e0f0096c2110c47b6cfdec4095b6f4715"
         },
-        "unverified": true
+        "differs": {
+          "yabasanshiro-pirry": "the same size, sections, banner, .rodata strings, imports and RUNPATH, every fetched dependency at its pin, but .text is ~2 KB larger: 42 of 7102 functions inline differently (std::string construction and the like) in pirry's menu and input code, nanogui, stb_image and jsoncpp (B454/B455 natively in the richese Lima VM, CE run 46680923949 under qemu (950bf2ec both)). The recipe reproduces itself natively and under qemu, and the headers the build reads are the same from trixie 13.0 to 13.8 but for comments, so pirry's own build differs (its command or tree), which the published source does not show"
+        }
       }
     },
     "yabasanshiro-libretro": {
