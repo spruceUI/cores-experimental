@@ -112,6 +112,8 @@ Docker 29) names images by another digest, so there the image is also tagged
 - flycastrophe ([Helaas/Flycastrophe](https://github.com/Helaas/Flycastrophe) 0.4.0, `74e60f16`: Flycast's
   libretro core with Deadcast's speed work, arm64 and GLES 3 only) is a preliminary recipe: built as its README
   says, without the Leaf package's PGO profile, and not yet run on a device. Its `.info` is Flycastrophe-pak's.
+  The standalone recipe `flycastrophe-libretro-t3` builds the same source the way `flycast-libretro-t3` builds
+  spruce's Flycast core (Arm's GNU Toolchain 10.3, glibc 2.33).
   The Saturn counterpart is the standalone `yabasanshiro-pirry` ([notes](docs/standalone.md#yabasanshiro-pirry-preliminary)).
 - Shipped by spruceOS but not in the catalog: mkxp-z (the hyphen in its name breaks
   libretro-super; a standalone recipe comes close, see [waves](docs/waves.md#notes)),
