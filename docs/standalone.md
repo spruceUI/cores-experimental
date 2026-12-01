@@ -160,6 +160,7 @@ Whether the newest nightly still ships these bytes is each spruce wave's `record
 | `yabasanshiro-arm64` | `Emu/SATURN/yabasanshiro`, `lib64/` | match |
 | `yabasanshiro-arm64-pgo` | `Emu/SATURN/yabasanshiro`, `lib64/` of spruceOS `fcd5aca3d` (4.5.5, Development) | match, all four (run 44992120474): the 7 patches of the build spruce took. The executable had differed on GitHub only because the recipe had taken on 8 later Saturn patches; those are now `yabasanshiro-arm64-pgo-next` |
 | `yabasanshiro-arm64-pgo-next` | nothing yet: the Saturn fixes of 2026-10-16/17 (default prefs, analog axes, 3D-pad triggers, config and state dirs, save-and-quit, safe teardown) over `yabasanshiro-arm64-pgo` | not shipped |
+| `yabasanshiro-pirry` | nothing: preliminary ([yabasanshiro-pirry](#yabasanshiro-pirry-preliminary)) | not built yet |
 | `yabasanshiro-libretro` | `RetroArch/.retroarch/cores64/yabasanshiro_libretro.so` of spruceOS `0a8405c67` (Development; shipped as `yabasanshiro_generic_libretro.so` from `fcd5aca3d`, 4.5.5) | match |
 | `mupen64plus-arm64-gliden64-ovl` | `Emu/N64/mupen64plus/mupen64plus-video-GLideN64.so` of spruceOS `f21a6faa5` (4.5.5, Development) | match |
 | `mupen64plus-arm64-20260404`, `mupen64plus-arm64` | `Emu/N64/mupen64plus/`: frontend, core, audio, input and RSP plugins from the first, video plugins and overlay settings from the second | match |
@@ -325,6 +326,21 @@ writes its own build over it:
 TwigUI-Next is to take spruce's file (user, 2026-11-30). The bench that was to decide it (TwigUI-Next 1.2.0, libmali
 g29p1, compute RBG on) ran the generic core and saw 5b669a8c crash; the record is `devices/builds/20261130-1300-bench-rk3326-pixel2-d3r2` in the spruce wrapper, and
 `20261130-1321-bench-rk3326-pixel2-d3x` isolates compute RBG as the trigger.
+
+## yabasanshiro-pirry (preliminary)
+
+[yabasanshiro-pirry](https://github.com/pirrypirrypirry/yabasanshiro-pirry) is a YabaSanshiro tuned for RK3326
+handhelds (R36S class, the Pixel 2's chip): devMiyax's retro_arena port (`pi4` branch `f6f41dd6`, an ancestor of the
+sydarn tree spruce builds) with SH-2 dynarec and video speed work, game fixes, `.m3u` multi-disc, per-game menu
+settings and RetroAchievements. Its own releases are built natively on Debian trixie (GCC 14, glibc 2.38) for
+dArkOS, or for ArkOS (glibc 2.29).
+
+The `yabasanshiro-pirry` recipe builds v1.6.4 the way `yabasanshiro-standalone` builds spruce's tree: the same image,
+compiler wrapper and host-tool steps, so it should need glibc 2.31 and the same device libraries; its list adds
+`libdl` (it opens libcurl at run time) and `libEGL`.
+It takes pirry's release flags (`-O3 -mcpu=cortex-a35 -fno-strict-aliasing`, LTO), turns OpenAL off as spruce's builds
+do, and applies only `fix-libpng-neon.patch`: the tree already has the libchdr target fix, and nlohmann/json is
+pinned by its tag. None of spruce's Saturn fixes are in it. Not built or run yet; the card paths are placeholders.
 
 ## OpenBOR standalones (DCurrent and LNS)
 

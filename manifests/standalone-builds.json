@@ -1392,6 +1392,89 @@
         "forbidden": []
       }
     },
+    "yabasanshiro-pirry": {
+      "description": "Preliminary: yabasanshiro-pirry 1.6.4, pirrypirrypirry's YabaSanshiro for RK3326 handhelds (R36S class): devMiyax's retro_arena port (pi4 branch f6f41dd6) with its SH-2 dynarec and video speed work, game fixes, .m3u multi-disc, per-game menu settings and RetroAchievements (libcurl opened at run time). Built like yabasanshiro-standalone (arm64-standalone, Arm's GNU Toolchain 10.3, focal's arm64 packages, SDL2 2.28.5), so it should need glibc 2.31 where pirry's own builds need 2.38 (dArkOS) or 2.29 (ArkOS), with pirry's release flags: -O3 -mcpu=cortex-a35 -fno-strict-aliasing and LTO. OpenAL is off, as in spruce's builds; the only patch is the system-libpng fix the cross build needs. Not built yet, not shipped",
+      "source": {
+        "url": "https://github.com/pirrypirrypirry/yabasanshiro-pirry.git",
+        "commit": "4b7b7721ad9de6039281390762372f364a1f30a6",
+        "tree": "57090a5cada38f1023febf16ccefe357cdc811a1",
+        "requested_ref": "refs/tags/v1.6.4",
+        "submodules": true,
+        "path": "/build/yabasanshiro"
+      },
+      "toolchain": "arm64-standalone",
+      "source_date_epoch": 1795824731,
+      "patches": [
+        {
+          "diff": "patches/standalone/yabasanshiro/fix-libpng-neon.patch"
+        }
+      ],
+      "env": {
+        "SDL2DIR": "/opt/standalone-deps-arm64",
+        "PKG_CONFIG_PATH": "/opt/standalone-deps-arm64/lib/pkgconfig",
+        "PKG_CONFIG_LIBDIR": "/opt/standalone-deps-arm64/lib/pkgconfig:/usr/lib/aarch64-linux-gnu/pkgconfig:/usr/share/pkgconfig",
+        "WRAP_CROSS": "/opt/arm-gnu-10.3/bin/aarch64-none-linux-gnu-",
+        "WRAP_SYSFLAGS": "--sysroot=/tmp/focal -isystem /opt/standalone-deps-arm64/include -idirafter /usr/include/aarch64-linux-gnu -idirafter /usr/include -isystem /tmp/sysinc",
+        "WRAP_LINK": "-Wl,--allow-shlib-undefined -L/tmp/deplibs -L/opt/standalone-deps-arm64/lib -Wl,-rpath-link=/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu:/opt/standalone-deps-arm64/lib",
+        "WRAP_LOG": "/output/calls.log",
+        "WRAP_FLAGS": "-O3 -mcpu=cortex-a35 -fno-strict-aliasing -flto=8",
+        "WRAP_KEEP_FLAGS": "-mcpu=cortex-a35 -flto=8"
+      },
+      "steps": [
+        "set +u +o pipefail",
+        "f=/tmp/focal && mkdir -p \"$f/usr\" && ln -s /usr/aarch64-linux-gnu/include \"$f/usr/include\" && for d in usr/lib usr/lib64 lib lib64; do ln -s /usr/aarch64-linux-gnu/lib \"$f/$d\"; done && ln -s /usr/aarch64-linux-gnu \"$f/usr/aarch64-linux-gnu\"",
+        "mkdir -p /tmp/deplibs && for lib in /usr/lib/aarch64-linux-gnu/*.so /usr/lib/aarch64-linux-gnu/*.a; do case \"${lib##*/}\" in libc.*|libc_nonshared.a|libm.*|libmvec*|libpthread*|libdl.*|librt.*|libutil.*|libresolv.*|libanl.*|libnsl*|libBrokenLocale*) ;; libstdc++*|libsupc++*|libgcc*|libatomic*|libgomp*|libquadmath*|libitm*|libssp*|lib?san*|libubsan*) ;; *) ln -s \"$lib\" /tmp/deplibs/ ;; esac; done",
+        "for h in pthread.h bits/statx.h; do if [ -f \"/usr/aarch64-linux-gnu/include/$h\" ]; then install -D -m 0644 \"/usr/aarch64-linux-gnu/include/$h\" \"/tmp/sysinc/$h\"; fi; done",
+        "mkdir -p /tmp/wrap && for tool in gcc g++; do install -m 0755 /recipe/patches/standalone/yabasanshiro/cc-wrapper-t3.sh \"/tmp/wrap/$tool\"; done",
+        "export CC=/tmp/wrap/gcc CXX=/tmp/wrap/g++",
+        "cc yabause/src/retro_arena/nanogui-sdl/resources/bin2c.c -o bin2c_host",
+        "cc yabause/src/musashi/m68kmake.c -o m68kmake_host",
+        "sed -i \"s|COMMAND \\./bin2c|COMMAND $PWD/bin2c_host|g\" yabause/src/retro_arena/nanogui-sdl/CMakeLists.txt",
+        "sed -i \"s|COMMAND \\$<TARGET_FILE:bin2c>|COMMAND $PWD/bin2c_host|g\" yabause/src/retro_arena/nanogui-sdl/CMakeLists.txt",
+        "sed -i \"s|add_executable(bin2c resources/bin2c.c)|add_custom_target(bin2c DEPENDS $PWD/bin2c_host)|g\" yabause/src/retro_arena/nanogui-sdl/CMakeLists.txt",
+        "sed -i \"s|COMMAND m68kmake|COMMAND $PWD/m68kmake_host|g\" yabause/src/musashi/CMakeLists.txt",
+        "sed -i \"s|add_executable(m68kmake m68kmake.c)|# m68kmake built as host tool|g\" yabause/src/musashi/CMakeLists.txt",
+        "sed -i \"s|DEPENDS m68kmake.c|DEPENDS|g\" yabause/src/musashi/CMakeLists.txt",
+        "mkdir -p build && cd build",
+        "cmake ../yabause -DCMAKE_TOOLCHAIN_FILE=../yabause/src/retro_arena/n2.cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=\"-O3 -mcpu=cortex-a35 -fno-strict-aliasing -D_GNU_SOURCE -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion\" -DCMAKE_CXX_FLAGS=\"-O3 -mcpu=cortex-a35 -fno-strict-aliasing -D_GNU_SOURCE\" -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition -DYAB_PORTS=retro_arena -DYAB_WANT_DYNAREC_DEVMIYAX=ON -DYAB_WANT_VULKAN=OFF -DUSE_EGL=ON -DYAB_WANT_OPENAL=OFF -DYAB_MULTIBUILD=OFF -DCMAKE_DISABLE_FIND_PACKAGE_GLUT=TRUE -DCMAKE_C_COMPILER=/tmp/wrap/gcc -DCMAKE_CXX_COMPILER=/tmp/wrap/g++ -DCMAKE_AR=\"${WRAP_CROSS}gcc-ar\" -DCMAKE_RANLIB=\"${WRAP_CROSS}gcc-ranlib\" -DCMAKE_ASM-ATT_COMPILER=\"${WRAP_CROSS}as\" -DCMAKE_LIBRARY_ARCHITECTURE=aarch64-linux-gnu",
+        "make -j\"$(nproc)\"",
+        "mkdir -p /build/out/lib64 && cp \"$(find /build/yabasanshiro/build -name yabasanshiro -type f -executable | head -1)\" /build/out/yabasanshiro-pirry",
+        "for lib in libpng16.so.16 libz.so.1; do cp -L \"$(find /usr/lib/aarch64-linux-gnu /lib/aarch64-linux-gnu -maxdepth 1 -name \"$lib\" | head -n 1)\" /build/out/lib64/ && aarch64-linux-gnu-strip -s \"/build/out/lib64/$lib\"; done"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/build/out/yabasanshiro-pirry",
+            "to": "yabasanshiro-pirry",
+            "strip": "-s"
+          },
+          {
+            "from": "/build/out/lib64",
+            "to": "lib64",
+            "dir": true
+          }
+        ],
+        "spruce": {
+          "yabasanshiro-pirry": "Emu/SATURN/yabasanshiro-pirry",
+          "lib64/": "Emu/SATURN/lib64/"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libEGL.so.1",
+          "libGLESv2.so.2",
+          "libSDL2-2.0.so.0",
+          "libc.so.6",
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0",
+          "libstdc++.so.6"
+        ],
+        "forbidden": []
+      }
+    },
     "yabasanshiro-libretro": {
       "description": "yabasanshiro libretro core: RetroArch/.retroarch/cores64/yabasanshiro_libretro.so on every 64-bit device (spruceOS 4.5.5 to 0a8405c67 named it yabasanshiro_generic_libretro.so). libretro/yabause f448097 with the GLES 3.1/3.2 entry-point and compute-shader RBG fixes (recreated as commit 892985a4) and the AArch64 dynarec fix without the 2020 -O1 pragma, built with the tg5050 SDK's GCC 10.3, LTO and PGO. A recipe here because the core catalog builds every core in its own image and takes no PGO profile",
       "source": {

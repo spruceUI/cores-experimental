@@ -109,6 +109,10 @@ Docker 29) names images by another digest, so there the image is also tagged
 - chailove, km_ludicrousn64, km_parallel_n64 and picodrive (armhf) ask for an
   executable stack, which glibc 2.41 and later refuse
   ([details](docs/flags.md#executable-stack)).
+- flycastrophe ([Helaas/Flycastrophe](https://github.com/Helaas/Flycastrophe) 0.4.0, `74e60f16`: Flycast's
+  libretro core with Deadcast's speed work, arm64 and GLES 3 only) is a preliminary recipe: built as its README
+  says, without the Leaf package's PGO profile, and not yet run on a device. Its `.info` is Flycastrophe-pak's.
+  The Saturn counterpart is the standalone `yabasanshiro-pirry` ([notes](docs/standalone.md#yabasanshiro-pirry-preliminary)).
 - Shipped by spruceOS but not in the catalog: mkxp-z (the hyphen in its name breaks
   libretro-super; a standalone recipe comes close, see [waves](docs/waves.md#notes)),
   mupen64plus (removed from libretro-super) and km_flycast_xtreme (assembles with a

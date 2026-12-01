@@ -1017,6 +1017,40 @@
         "repo_path": "metadata/flycast2024_libretro.info"
       }
     },
+    "flycastrophe": {
+      "source": {
+        "url": "https://github.com/Helaas/Flycastrophe.git",
+        "commit": "74e60f16e392dd39082f8f17951e52118779656f",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64"
+      ],
+      "build": {
+        "artifact_name": "flycastrophe_libretro.so",
+        "cmake": {
+          "target": "flycast_libretro",
+          "defines": {
+            "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON",
+            "CMAKE_POSITION_INDEPENDENT_CODE": "TRUE",
+            "FLYCASTROPHE": "ON",
+            "LIBRETRO": "ON",
+            "USE_GLES": "ON",
+            "USE_HOST_LIBZIP": "OFF",
+            "USE_OPENMP": "OFF",
+            "USE_VULKAN": "OFF"
+          }
+        },
+        "driver": "direct-cmake",
+        "output_path": "flycastrophe_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "flycastrophe"
+      },
+      "metadata": {
+        "artifact_name": "flycastrophe_libretro.info",
+        "repo_path": "metadata/flycastrophe/flycastrophe-pak-6c4ef534.info"
+      }
+    },
     "fmsx": {
       "source": {
         "url": "https://github.com/libretro/fmsx-libretro.git",
