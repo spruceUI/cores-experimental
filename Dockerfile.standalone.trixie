@@ -1,0 +1,26 @@
+# cores-standalone-trixie v1: native arm64 Debian trixie (CE's amd64 runners run it under qemu), the root
+# yabasanshiro-pirry's dArkOS releases are built in: its README builds in a debootstrapped trixie arm64 chroot with
+# GCC 14 and CMake 3.31, and the v1.6.4 binary's banner is "Debian 14.2.0-19". Base from the dated trixie-20261123
+# image, packages from snapshot.debian.org of 2026-11-27 (trixie 13.8, still gcc-14 14.2.0-19), the release's day.
+FROM --platform=linux/arm64 debian:trixie-20261123@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Only trixie main, as debootstrap's sources.list has it.
+RUN rm -f /etc/apt/sources.list.d/debian.sources && printf '%s\n' \
+    'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20261127T120000Z trixie main' \
+    > /etc/apt/sources.list
+
+# pirry's README step 1, with apt's default Recommends as there; compiler, binutils and CMake at the versions the
+# binary and README name. ca-certificates for the build's git clones and CMake downloads.
+RUN apt-get -o Acquire::Retries=5 update && apt-get install -y \
+    build-essential git pkg-config ca-certificates \
+    gcc-14=14.2.0-19 g++-14=14.2.0-19 cpp-14=14.2.0-19 binutils=2.44-3 cmake=3.31.6-2 \
+    libsdl2-dev libgles-dev libegl-dev libgbm-dev libdrm-dev libudev-dev \
+    libasound2-dev libopenal-dev libpng-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# The standalone renderer calls ${host_cc}-strip and -readelf; native Debian ships those triplet names already.
+RUN for t in gcc ar ranlib strip readelf; do command -v "aarch64-linux-gnu-$t"; done
+
+RUN dpkg -l > /apt-manifest.txt
