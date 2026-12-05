@@ -1,0 +1,19 @@
+diff --git a/src/spu.c b/src/spu.c
+index ff61652..e6dc125 100644
+--- a/src/spu.c
++++ b/src/spu.c
+@@ -91,6 +91,14 @@
+ #if defined(__ARM_NEON)
+ #include <arm_neon.h>
+ #endif
++#if defined(__ARM_NEON) && !defined(__aarch64__)
++// vaddvq_s32 is AArch64 only: sum the four lanes with ARMv7 pairwise adds.
++static inline int32_t vaddvq_s32(int32x4_t v)
++{
++ const int32x2_t s = vadd_s32(vget_low_s32(v), vget_high_s32(v));
++ return vget_lane_s32(vpadd_s32(s, s), 0);
++}
++#endif
+ #include "psx.h"
+ 
+ static struct Psx* P;

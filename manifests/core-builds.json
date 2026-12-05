@@ -3705,6 +3705,13 @@
         "output_path": "arq_psx_libretro.so",
         "source_date_epoch": true,
         "source_dir": "arqpsx",
+        "overlays": {
+          "armhf": [
+            {
+              "patch": "patches/arq_psx/armv7-vaddvq-s32.patch"
+            }
+          ]
+        },
         "cmake": {
           "target": "arq_psx_libretro",
           "arch_defines": {
