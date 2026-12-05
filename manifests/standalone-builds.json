@@ -4882,7 +4882,7 @@
       ]
     },
     "pokedaisy-arm64-20261112": {
-      "description": "PokeDaisy's pokedaisy_ds and pokedaisy_gbc libretro cores (RetroArch/.retroarch/cores64/) for every 64-bit device, as Cores-spruce's build-pokedaisy.yml run 43141364046 (2026-11-12 02:25Z), which spruceOS 0b73cca16 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to b1c4a69 by `submodule update --remote`, in Cores-spruce's own arm64 image. It builds all three cores in that workflow's order; spruce ships pokedaisy_ds and pokedaisy_gbc from this run.",
+      "description": "PokeDaisy's pokedaisy_ds and pokedaisy_gbc libretro cores (RetroArch/.retroarch/cores64/) for every 64-bit device, as Cores-spruce's build-pokedaisy.yml run 43141364046 (2026-11-12 02:25Z), which spruceOS 0b73cca16 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to b1c4a69 by `submodule update --remote`, in Cores-spruce's own arm64 image. It builds all three cores in that workflow's order; spruce ships pokedaisy_ds and pokedaisy_gbc from this run. The source is no longer public: thwonp/pokedaisy-lr left GitHub, and its GitLab copy (gitlab.com/thwonp/pokedaisy-lr, history rewritten 2026-11-26) has neither 7af02b6 nor its tree, so this recipe no longer fetches; it stays as the record of the shipped build.",
       "source": {
         "url": "https://github.com/thwonp/pokedaisy-lr.git",
         "commit": "7af02b60e038b464ce28d4e89ebc85c517b5fad9",
@@ -4953,7 +4953,7 @@
       }
     },
     "pokedaisy-armhf-20261112": {
-      "description": "PokeDaisy's pokedaisy_ds and pokedaisy_gbc libretro cores (RetroArch/.retroarch/cores/) for the 32-bit devices, as Cores-spruce's build-pokedaisy.yml run 43141364046 (2026-11-12 02:25Z), which spruceOS 0b73cca16 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to b1c4a69 by `submodule update --remote`, in Cores-spruce's own armhf image. It builds all three cores in that workflow's order; spruce ships pokedaisy_ds and pokedaisy_gbc from this run.",
+      "description": "PokeDaisy's pokedaisy_ds and pokedaisy_gbc libretro cores (RetroArch/.retroarch/cores/) for the 32-bit devices, as Cores-spruce's build-pokedaisy.yml run 43141364046 (2026-11-12 02:25Z), which spruceOS 0b73cca16 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to b1c4a69 by `submodule update --remote`, in Cores-spruce's own armhf image. It builds all three cores in that workflow's order; spruce ships pokedaisy_ds and pokedaisy_gbc from this run. The source is no longer public: thwonp/pokedaisy-lr left GitHub, and its GitLab copy (gitlab.com/thwonp/pokedaisy-lr, history rewritten 2026-11-26) has neither 7af02b6 nor its tree, so this recipe no longer fetches; it stays as the record of the shipped build.",
       "source": {
         "url": "https://github.com/thwonp/pokedaisy-lr.git",
         "commit": "7af02b60e038b464ce28d4e89ebc85c517b5fad9",
@@ -5024,7 +5024,7 @@
       }
     },
     "pokedaisy-arm64-20261113": {
-      "description": "PokeDaisy's pokedaisy_gba libretro core (RetroArch/.retroarch/cores64/) for every 64-bit device, as Cores-spruce's build-pokedaisy.yml run 43467900814 (2026-11-13 16:57Z), which spruceOS e138c9482 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to 4bd15f1 by `submodule update --remote`, in Cores-spruce's own arm64 image. It builds all three cores in that workflow's order; spruce ships pokedaisy_gba from this run.",
+      "description": "PokeDaisy's pokedaisy_gba libretro core (RetroArch/.retroarch/cores64/) for every 64-bit device, as Cores-spruce's build-pokedaisy.yml run 43467900814 (2026-11-13 16:57Z), which spruceOS e138c9482 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to 4bd15f1 by `submodule update --remote`, in Cores-spruce's own arm64 image. It builds all three cores in that workflow's order; spruce ships pokedaisy_gba from this run. The source is no longer public: thwonp/pokedaisy-lr left GitHub, and its GitLab copy (gitlab.com/thwonp/pokedaisy-lr, history rewritten 2026-11-26) has neither 7af02b6 nor its tree, so this recipe no longer fetches; it stays as the record of the shipped build.",
       "source": {
         "url": "https://github.com/thwonp/pokedaisy-lr.git",
         "commit": "7af02b60e038b464ce28d4e89ebc85c517b5fad9",
@@ -5094,7 +5094,7 @@
       }
     },
     "pokedaisy-armhf-20261113": {
-      "description": "PokeDaisy's pokedaisy_gba libretro core (RetroArch/.retroarch/cores/) for the 32-bit devices, as Cores-spruce's build-pokedaisy.yml run 43467900814 (2026-11-13 16:57Z), which spruceOS e138c9482 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to 4bd15f1 by `submodule update --remote`, in Cores-spruce's own armhf image. It builds all three cores in that workflow's order; spruce ships pokedaisy_gba from this run.",
+      "description": "PokeDaisy's pokedaisy_gba libretro core (RetroArch/.retroarch/cores/) for the 32-bit devices, as Cores-spruce's build-pokedaisy.yml run 43467900814 (2026-11-13 16:57Z), which spruceOS e138c9482 imported built them: thwonp/pokedaisy-lr main at 7af02b6, armGBA moved to 4bd15f1 by `submodule update --remote`, in Cores-spruce's own armhf image. It builds all three cores in that workflow's order; spruce ships pokedaisy_gba from this run. The source is no longer public: thwonp/pokedaisy-lr left GitHub, and its GitLab copy (gitlab.com/thwonp/pokedaisy-lr, history rewritten 2026-11-26) has neither 7af02b6 nor its tree, so this recipe no longer fetches; it stays as the record of the shipped build.",
       "source": {
         "url": "https://github.com/thwonp/pokedaisy-lr.git",
         "commit": "7af02b60e038b464ce28d4e89ebc85c517b5fad9",
@@ -5161,6 +5161,128 @@
         "files": {
           "cores/pokedaisy_gba_libretro.so": "50d09ade9f48024ea0fa137190a6ffc86297c4347d3f9f9a16b19810ba732b9f"
         }
+      }
+    },
+    "pokedaisy-arm64-20261205": {
+      "description": "PokeDaisy's three libretro cores (cores64/) as Cores-spruce's build-pokedaisy.yml builds them since b86b07b and 59b356b (Ry, 2026-11-26 and 12-04): gitlab.com/thwonp/pokedaisy-lr branch plorp (the PlorpeDaisy fork), with the submodules at their gitlinks (armGBA from ratherDashing/armGBA bda36459; no `submodule update --remote`), in Cores-spruce's own arm64 image. plorp at 6304f821 is what that workflow's run 47471988628 (2026-12-05 03:13Z, 59b356b) built. spruceOS has not imported these builds: it still ships pokedaisy-*-20261113's.",
+      "source": {
+        "url": "https://gitlab.com/thwonp/pokedaisy-lr.git",
+        "commit": "6304f8211f71bdaeaf98a3f374e941cab779a107",
+        "tree": "be0d6336cbf309aaad4904b525504879d02d3781",
+        "requested_ref": "refs/heads/plorp",
+        "path": "/pokedaisy"
+      },
+      "toolchain": "cores-spruce-arm64",
+      "source_date_epoch": 1795716313,
+      "env": {
+        "CMAKE_TOOLCHAIN_FILE": "/opt/toolchain.cmake"
+      },
+      "steps": [
+        "git submodule update --init third_party/mgba third_party/armgba third_party/zlib",
+        "git submodule update --init --recursive third_party/dsperate-lr",
+        "chown -R 1001:1001 /pokedaisy",
+        "cmake -S libretro -B build-arm64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/pokedaisy/libretro/aarch64.cmake",
+        "cmake --build build-arm64 --target pokedaisy_gbc_libretro -j$(nproc)",
+        "cmake -S libretro/armgba -B build-armgba-arm64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/pokedaisy/libretro/aarch64.cmake",
+        "cmake --build build-armgba-arm64 --target pokedaisy_gba_libretro -j$(nproc)",
+        "git config --global --add safe.directory '*'",
+        "git -C third_party/zlib checkout -- .",
+        "apt-get update",
+        "apt-get install -y --no-install-recommends python3",
+        "cmake -S linux/libretro-ds -B build-ds-arm64 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_TOOLCHAIN_FILE=/pokedaisy/libretro/aarch64.cmake",
+        "cmake --build build-ds-arm64 --target pokedaisy_ds_libretro -j$(nproc)"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/pokedaisy/build-arm64/pokedaisy_gbc_libretro.so",
+            "to": "cores64/pokedaisy_gbc_libretro.so"
+          },
+          {
+            "from": "/pokedaisy/build-armgba-arm64/pokedaisy_gba_libretro.so",
+            "to": "cores64/pokedaisy_gba_libretro.so"
+          },
+          {
+            "from": "/pokedaisy/build-ds-arm64/pokedaisy_ds_libretro.so",
+            "to": "cores64/pokedaisy_ds_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores64/pokedaisy_gbc_libretro.so": "RetroArch/.retroarch/cores64/pokedaisy_gbc_libretro.so",
+          "cores64/pokedaisy_gba_libretro.so": "RetroArch/.retroarch/cores64/pokedaisy_gba_libretro.so",
+          "cores64/pokedaisy_ds_libretro.so": "RetroArch/.retroarch/cores64/pokedaisy_ds_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libc.so.6",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
+      }
+    },
+    "pokedaisy-armhf-20261205": {
+      "description": "PokeDaisy's three libretro cores (cores/) as Cores-spruce's build-pokedaisy.yml builds them since b86b07b and 59b356b (Ry, 2026-11-26 and 12-04): gitlab.com/thwonp/pokedaisy-lr branch plorp (the PlorpeDaisy fork), with the submodules at their gitlinks (armGBA from ratherDashing/armGBA bda36459; no `submodule update --remote`), in Cores-spruce's own armhf image. plorp at 6304f821 is what that workflow's run 47471988628 (2026-12-05 03:13Z, 59b356b) built. spruceOS has not imported these builds: it still ships pokedaisy-*-20261113's.",
+      "source": {
+        "url": "https://gitlab.com/thwonp/pokedaisy-lr.git",
+        "commit": "6304f8211f71bdaeaf98a3f374e941cab779a107",
+        "tree": "be0d6336cbf309aaad4904b525504879d02d3781",
+        "requested_ref": "refs/heads/plorp",
+        "path": "/pokedaisy"
+      },
+      "toolchain": "cores-spruce-armhf",
+      "source_date_epoch": 1795716313,
+      "env": {
+        "CMAKE_TOOLCHAIN_FILE": "/opt/toolchain.cmake"
+      },
+      "steps": [
+        "git submodule update --init third_party/mgba third_party/armgba third_party/zlib",
+        "git submodule update --init --recursive third_party/dsperate-lr",
+        "chown -R 1001:1001 /pokedaisy",
+        "cmake -S libretro -B build-armhf -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\" -DCMAKE_CXX_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\"",
+        "cmake --build build-armhf --target pokedaisy_gbc_libretro -j$(nproc)",
+        "cmake -S libretro/armgba -B build-armgba-armhf -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\" -DCMAKE_CXX_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\"",
+        "cmake --build build-armgba-armhf --target pokedaisy_gba_libretro -j$(nproc)",
+        "git config --global --add safe.directory '*'",
+        "git -C third_party/zlib checkout -- .",
+        "apt-get update",
+        "apt-get install -y --no-install-recommends python3",
+        "cmake -S linux/libretro-ds -B build-ds-armhf -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\" -DCMAKE_CXX_FLAGS=\"-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard\"",
+        "cmake --build build-ds-armhf --target pokedaisy_ds_libretro -j$(nproc)"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/pokedaisy/build-armhf/pokedaisy_gbc_libretro.so",
+            "to": "cores/pokedaisy_gbc_libretro.so"
+          },
+          {
+            "from": "/pokedaisy/build-armgba-armhf/pokedaisy_gba_libretro.so",
+            "to": "cores/pokedaisy_gba_libretro.so"
+          },
+          {
+            "from": "/pokedaisy/build-ds-armhf/pokedaisy_ds_libretro.so",
+            "to": "cores/pokedaisy_ds_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores/pokedaisy_gbc_libretro.so": "RetroArch/.retroarch/cores/pokedaisy_gbc_libretro.so",
+          "cores/pokedaisy_gba_libretro.so": "RetroArch/.retroarch/cores/pokedaisy_gba_libretro.so",
+          "cores/pokedaisy_ds_libretro.so": "RetroArch/.retroarch/cores/pokedaisy_ds_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-armhf.so.3",
+          "libc.so.6",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
       }
     },
     "yabasanshiro-libretro-trimui": {
