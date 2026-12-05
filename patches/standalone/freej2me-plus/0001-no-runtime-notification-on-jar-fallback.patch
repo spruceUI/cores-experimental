@@ -1,0 +1,25 @@
+diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
+index 74b00425..1f84d750 100644
+--- a/src/libretro/freej2me_libretro.c
++++ b/src/libretro/freej2me_libretro.c
+@@ -853,9 +853,6 @@ void retro_init(void)
+ 	}
+ 	else
+ 	{
+-		Environ(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, (void*)&messages[RUNTIME_NOT_FOUND_MSG]);
+-		log_fn(RETRO_LOG_WARN, "Runtime not found at %s. Looking for standalone jar...\n", bundledJava);
+-
+ 		/* Check if freej2me's app actually exists and notify the user if it doesn't */
+ 		char *freej2mePath = malloc(sizeof(char) * PIPE_MAX_LEN);
+ 		snprintf(freej2mePath, sizeof(char) * PIPE_MAX_LEN, "%s/%s", systemPath, freej2meapp);
+@@ -870,6 +867,10 @@ void retro_init(void)
+ 		
+ 		free(freej2mePath);
+ 		
++		/* No bundled runtime, but the standalone jar is there: that is a
++		 * supported setup, not a warning-worthy one. */
++		log_fn(RETRO_LOG_INFO, "Runtime not found at %s; using the system Java and %s from the system dir.\n", bundledJava, freej2meapp);
++		
+ #if defined(__linux__) || defined(__APPLE__)
+ 		params[0] = strdup("java");
+ #elif _WIN32

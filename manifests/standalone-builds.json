@@ -5678,6 +5678,43 @@
       ],
       "source_date_epoch": 1794763017
     },
+    "freej2me-plus-lr-4666e8b6": {
+      "extends": "freej2me-plus-lr",
+      "description": "freej2me_plus-lr.jar as Cores-spruce's build-freej2me_plus.yml builds it since cec4c0c (The99sPuppycat, PR #22, 2026-12-05): only the jar-libretro target, compiled for Java 8 (-Dsource.version=8 -Dtarget.version=8, so class files are major 52, where build.xml's default 1.5 gives 49) with Temurin 8. Its run 47474495545 (2026-12-05 03:40Z, 36082cd) built devel at 4666e8b6 with Temurin 8u514-b01; here with the same JDK, plus the jar modificationtime patch the other jar recipes use (remade for 590db896's longer excludes line, CRLF as build.xml is) so the jar is reproducible. spruceOS has not imported it.",
+      "source": {
+        "url": "https://github.com/TASEmulators/freej2me-plus.git",
+        "commit": "4666e8b6cd403c8a62532b0d97525e1f62430b3d",
+        "tree": "1dd872db086f4aee79ad049d67d5d3f4462f132b",
+        "requested_ref": "refs/heads/devel (2026-12-05 03:40Z)"
+      },
+      "downloads": [
+        {
+          "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz",
+          "sha256": "27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095",
+          "path": "/build/jdk.tar.gz"
+        },
+        {
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.14-bin.tar.gz",
+          "sha256": "e2852fddaaddc1ab76a099ca0d7b2ee47a907b8a91a64f70f6aa9e6a3d0dd504",
+          "path": "/build/ant.tar.gz"
+        }
+      ],
+      "patches": [
+        {
+          "diff": "patches/standalone/freej2me-plus/4666e8b6-lr-jar-modificationtime.patch"
+        }
+      ],
+      "source_date_epoch": 1796404125,
+      "steps": [
+        "mkdir -p /opt/jdk /opt/ant",
+        "tar -xzf /build/jdk.tar.gz -C /opt/jdk --strip-components=1",
+        "tar -xzf /build/ant.tar.gz -C /opt/ant --strip-components=1",
+        "export JAVA_HOME=/opt/jdk ANT_HOME=/opt/ant PATH=/opt/jdk/bin:/opt/ant/bin:$PATH",
+        "java -version",
+        "ant -noinput -buildfile build.xml -Djar.modificationtime=\"${SOURCE_DATE_EPOCH}000\" -Dsource.version=8 -Dtarget.version=8 jar-libretro",
+        "javap -cp build/freej2me_plus-lr.jar -v org.recompile.mobile.Mobile | grep -q 'major version: 52'"
+      ]
+    },
     "freej2me-plus-core-2c15b3c1": {
       "abstract": true,
       "description": "FreeJ2ME-Plus's libretro core as Game Nursery's FreeJ2ME package ships it: freej2me-plus devel at 2c15b3c1, built by Cores-spruce's build-freej2me_plus.yml on 2026-09-12 (runs 34718822065 and 34720547138 at b1cc561, 34720952269 at 68ddcba) with `make platform=unix CC=<gcc> CXX=<gcc>` in /work/freej2me/src/libretro, unstripped. Cores-spruce's images were rebuilt on 09-25 (871d607 added only CMake 3.31 and a toolchain file), and these use CE's copies of those. Pair with freej2me-plus-lr-2c15b3c1. Found by the Emu Inventory session.",
@@ -5762,6 +5799,83 @@
         "files": {
           "cores/freej2me_plus_libretro.so": "a61cacd93531883009a50f42b56cbad6c420c7006368bf364ac4ad1ffaae2a79"
         }
+      }
+    },
+    "freej2me-plus-core-4666e8b6": {
+      "abstract": true,
+      "description": "freej2me_plus_libretro.so as Cores-spruce's build-freej2me_plus.yml builds it since b27c508 (The99sPuppycat, PR #23, 2026-12-05): freej2me-plus devel at 4666e8b6 (its run 47474495545) with 0001-no-runtime-notification-on-jar-fallback.patch, which logs at INFO instead of showing the runtime-not-found notice when the core falls back to the system java and the jar in the system dir, as spruce runs it. spruceOS has not imported it.",
+      "source": {
+        "url": "https://github.com/TASEmulators/freej2me-plus.git",
+        "commit": "4666e8b6cd403c8a62532b0d97525e1f62430b3d",
+        "tree": "1dd872db086f4aee79ad049d67d5d3f4462f132b",
+        "requested_ref": "refs/heads/devel (2026-12-05 03:40Z)",
+        "path": "/work/freej2me"
+      },
+      "patches": [
+        {
+          "diff": "patches/standalone/freej2me-plus/0001-no-runtime-notification-on-jar-fallback.patch"
+        }
+      ],
+      "source_date_epoch": 1796404125
+    },
+    "freej2me-plus-core-arm64-4666e8b6": {
+      "extends": "freej2me-plus-core-4666e8b6",
+      "description": "The arm64 half of freej2me-plus-core-4666e8b6, in Cores-spruce's arm64 image as its run 47474495545 built it.",
+      "toolchain": "cores-spruce-arm64",
+      "steps": [
+        "cd src/libretro",
+        "make platform=unix CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-gcc"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/work/freej2me/src/libretro/freej2me_plus_libretro.so",
+            "to": "cores64/freej2me_plus_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores64/freej2me_plus_libretro.so": "RetroArch/.retroarch/cores64/freej2me_plus_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-aarch64.so.1",
+          "libc.so.6",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
+      }
+    },
+    "freej2me-plus-core-armhf-4666e8b6": {
+      "extends": "freej2me-plus-core-4666e8b6",
+      "description": "The armhf half of freej2me-plus-core-4666e8b6, in Cores-spruce's armhf image as its run 47474495545 built it.",
+      "toolchain": "cores-spruce-armhf",
+      "steps": [
+        "cd src/libretro",
+        "make platform=unix CC=arm-a30-linux-gnueabihf-gcc CXX=arm-a30-linux-gnueabihf-gcc"
+      ],
+      "output": {
+        "files": [
+          {
+            "from": "/work/freej2me/src/libretro/freej2me_plus_libretro.so",
+            "to": "cores/freej2me_plus_libretro.so"
+          }
+        ],
+        "spruce": {
+          "cores/freej2me_plus_libretro.so": "RetroArch/.retroarch/cores/freej2me_plus_libretro.so"
+        }
+      },
+      "needed": {
+        "device": [
+          "ld-linux-armhf.so.3",
+          "libc.so.6",
+          "libdl.so.2",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "forbidden": []
       }
     },
     "picodrive-arm64-20261118": {
