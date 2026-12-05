@@ -109,6 +109,10 @@ Docker 29) names images by another digest, so there the image is also tagged
 - chailove, km_ludicrousn64, km_parallel_n64 and picodrive (armhf) ask for an
   executable stack, which glibc 2.41 and later refuse
   ([details](docs/flags.md#executable-stack)).
+- The armulators moved to [Arqulation](https://github.com/Arqulation) as the arqulators (Cores-spruce fff72b2, cad4561,
+  9909c43; 2026-12-04). The catalog's `arq_*` cores (gba, nes, nes_arcade, snes, n64 on arm64 only, atr, gen, psx, sat) pin
+  the commits Cores-spruce's run 47474919421 built; spruceOS ships none of them yet. The `arm*` entries stay for what spruceOS
+  ships: their MagnominusGit URLs redirect to Arqulation, and their pins and armulators submodule still resolve.
 - Shipped by spruceOS but not in the catalog: mkxp-z (the hyphen in its name breaks
   libretro-super; a standalone recipe comes close, see [waves](docs/waves.md#notes)),
   mupen64plus (removed from libretro-super) and km_flycast_xtreme (assembles with a

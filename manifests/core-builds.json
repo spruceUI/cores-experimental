@@ -3463,6 +3463,293 @@
         },
         "note": "matched byte for byte by CE run 46309594296 (5c7b859), both arches"
       }
+    },
+    "arq_gba": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqGBA.git",
+        "commit": "81ef40bdc831399aaec4eac8c9312c0254f38399",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_gba_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_gba_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqgba",
+        "cmake": {
+          "target": "arq_gba_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_gba_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_gba_libretro.info"
+      }
+    },
+    "arq_nes": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqNES.git",
+        "commit": "2a24960d1e6c3c2a74b95d0cff415099e7216400",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_nes_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_nes_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqnes",
+        "cmake": {
+          "target": "arq_nes_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_nes_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_nes_libretro.info"
+      }
+    },
+    "arq_nes_arcade": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqNES.git",
+        "commit": "2a24960d1e6c3c2a74b95d0cff415099e7216400",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_nes_arcade_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_nes_arcade_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqnes",
+        "cmake": {
+          "target": "arq_nes_arcade_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_nes_arcade_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_nes_arcade_libretro.info"
+      }
+    },
+    "arq_snes": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqSNES.git",
+        "commit": "4cdd701eec1ddf9ccc848bef403aba545adb2e51",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_snes_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_snes_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqsnes",
+        "cmake": {
+          "target": "arq_snes_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_snes_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_snes_libretro.info"
+      }
+    },
+    "arq_n64": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqN64.git",
+        "commit": "b0ab66a2f08465b9d9f8198076fd744f95c47899",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64"
+      ],
+      "build": {
+        "artifact_name": "arq_n64_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_n64_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqn64",
+        "cmake": {
+          "target": "arq_n64_libretro",
+          "defines": {
+            "ARQ_N64_TUNE": "OFF"
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_n64_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_n64_libretro.info"
+      }
+    },
+    "arq_atr": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqATR.git",
+        "commit": "706fe0d3ef4301d3f0b64b032d14f807b89094a7",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_atr_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_atr_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqatr",
+        "overlays": {
+          "arm64": [
+            {
+              "patch": "patches/arq_atr/pokey-case-statement.patch"
+            }
+          ],
+          "armhf": [
+            {
+              "patch": "patches/arq_atr/pokey-case-statement.patch"
+            }
+          ]
+        },
+        "cmake": {
+          "target": "arq_atr_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_atr_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_atr_libretro.info"
+      }
+    },
+    "arq_gen": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqGEN.git",
+        "commit": "857050a1be1be3cc6245c3982664f1aec7bf5cca",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_gen_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_gen_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqgen",
+        "cmake": {
+          "target": "arq_gen_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_gen_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_gen_libretro.info"
+      }
+    },
+    "arq_psx": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqPSX.git",
+        "commit": "9c60c41ef26025f04f9e7166c4ffae42804819e8",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_psx_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_psx_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqpsx",
+        "cmake": {
+          "target": "arq_psx_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_psx_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_psx_libretro.info"
+      }
+    },
+    "arq_sat": {
+      "source": {
+        "url": "https://github.com/Arqulation/arqSAT.git",
+        "commit": "2a13a2f75fc8487d443fc9754e81ec3a81984c50",
+        "requested_ref": "refs/heads/main"
+      },
+      "targets": [
+        "arm64",
+        "armhf"
+      ],
+      "build": {
+        "artifact_name": "arq_sat_libretro.so",
+        "driver": "direct-cmake",
+        "output_path": "arq_sat_libretro.so",
+        "source_date_epoch": true,
+        "source_dir": "arqsat",
+        "cmake": {
+          "target": "arq_sat_libretro",
+          "arch_defines": {
+            "armhf": {
+              "CMAKE_C_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard",
+              "CMAKE_CXX_FLAGS": "-mcpu=cortex-a7 -mfpu=neon-vfpv4 -mfloat-abi=hard"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "artifact_name": "arq_sat_libretro.info",
+        "source_path": "/tmp/core-source/libretro/arq_sat_libretro.info"
+      }
     }
   }
 }

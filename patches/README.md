@@ -8,6 +8,7 @@ upstream has fixed the problem.
 
 | core | patch | fixes | arch |
 |------|-------|-------|------|
+| arq_atr | `arq_atr/pokey-case-statement.patch` | puts an empty statement after `case 10:`, whose first line is a declaration (GCC before C23 rejects a label on a declaration); Cores-spruce cad4561's fix, with correct hunk counts so `git apply` takes it | arm64, armhf |
 | dosbox_pure | `dosbox_pure/makefile-echo-and-sort.patch` | sorts its source list and prints each compile command | arm64, armhf |
 | easyrpg | `easyrpg/liblcf-pinned-clone.patch` | pins the liblcf checkout its build clones | arm64, armhf |
 | flycast | `flycast/lzma-hwcap2-guards.patch` | guards `HWCAP2_*` names missing from the A30 sysroot | armhf |
