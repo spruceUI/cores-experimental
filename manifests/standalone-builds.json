@@ -9021,7 +9021,7 @@
       }
     },
     "uae4arm-lakka-rpi3-composite-20240502": {
-      "description": "uae4arm (Chips-fr/uae4arm-rpi 177c2f0e, 'Uae4arm v1.0 by Chips'): spruce's RetroArch/.retroarch/cores64/uae4arm_libretro.so since 275a89035 (2024-12-26, supplied by metallic77), from Lakka's community RPi3-Composite aarch64 build on the Lakka-v4.x line (the Emu Inventory session traced it: GCC '(GNU) 10.2.0', the libmpg123.so.0 it came with names build.Lakka-RPi3-Composite.aarch64). Rebuilt with Lakka's own build system at ToKe79/Lakka-LibreELEC v4.x/rpi-composite faf53a97 (the branch tip on the release day, 2024-05-02), which builds its toolchain (GCC 10.2.0, binutils 2.35.1, glibc 2.32) and uae4arm's flac, mpg123 and zlib, then strips the installed .so with its own strip. RPi3-Composite differs from RPi3 only in its kernel command line. Lakka refuses to build as root, so its scripts run as the image's docker user. Three sources are no longer where Lakka fetches them: gmp 6.2.1 and alsa-lib 1.2.4 are downloaded from ftp.gnu.org and alsa-project.org (their sha256 is the package's), and configtools' cgit snapshot is regenerated from config.git (Savannah, or its GitHub mirror gnu-mirror-unofficial/config; the tree is checked) at its commit (same content, so Lakka's stamp carries the package's sha256).",
+      "description": "uae4arm (Chips-fr/uae4arm-rpi 177c2f0e, 'Uae4arm v1.0 by Chips'): spruce's RetroArch/.retroarch/cores64/uae4arm_libretro.so since 275a89035 (2024-12-26, supplied by metallic77), from Lakka's community RPi3-Composite aarch64 build on the Lakka-v4.x line (the Emu Inventory session traced it: GCC '(GNU) 10.2.0', the libmpg123.so.0 it came with names build.Lakka-RPi3-Composite.aarch64). Rebuilt with Lakka's own build system at ToKe79/Lakka-LibreELEC v4.x/rpi-composite faf53a97 (the branch tip on the release day, 2024-05-02), which builds its toolchain (GCC 10.2.0, binutils 2.35.1, glibc 2.32) and uae4arm's flac, mpg123 and zlib, then strips the installed .so with its own strip. RPi3-Composite differs from RPi3 only in its kernel command line. Lakka refuses to build as root, so its scripts run as the image's docker user. Four sources are no longer where Lakka fetches them: gmp 6.2.1, alsa-lib 1.2.4 and cmake 3.19.2 are downloaded from ftp.gnu.org, alsa-project.org and Kitware's GitHub release (their sha256 is the package's; cmake as in Cores-spruce c10dc64 and ae446d9, 2026-12-04), and configtools' cgit snapshot is regenerated from config.git (Savannah, or its GitHub mirror gnu-mirror-unofficial/config; the tree is checked) at its commit (same content, so Lakka's stamp carries the package's sha256).",
       "source": {
         "url": "https://github.com/ToKe79/Lakka-LibreELEC.git",
         "commit": "faf53a9754f4184a69a51c7e31ec042b555a5056",
@@ -9033,7 +9033,7 @@
       "source_date_epoch": 1714681962,
       "steps": [
         "set +u",
-        "for f in gmp/gmp-6.2.1.tar.xz:fd4829912cddd12f84181c3451cc752be224643e87fac497b69edddadc49b4f2 alsa-lib/alsa-lib-1.2.4.tar.bz2:f7554be1a56cdff468b58fc1c29b95b64864c590038dd309c7a978c7116908f7; do echo \"original\" > /home/docker/Lakka/sources/${f%%:*}.url && echo \"${f#*:}\" > /home/docker/Lakka/sources/${f%%:*}.sha256; done",
+        "for f in gmp/gmp-6.2.1.tar.xz:fd4829912cddd12f84181c3451cc752be224643e87fac497b69edddadc49b4f2 alsa-lib/alsa-lib-1.2.4.tar.bz2:f7554be1a56cdff468b58fc1c29b95b64864c590038dd309c7a978c7116908f7 cmake/cmake-3.19.2.tar.gz:e3e0fd3b23b7fb13e1a856581078e0776ffa2df4e9d3164039c36d3315e0c7f0; do echo \"original\" > /home/docker/Lakka/sources/${f%%:*}.url && echo \"${f#*:}\" > /home/docker/Lakka/sources/${f%%:*}.sha256; done",
         "{ git clone -q --bare https://git.savannah.gnu.org/git/config.git /tmp/config.git || git clone -q --bare https://github.com/gnu-mirror-unofficial/config.git /tmp/config.git; } && test \"$(git -C /tmp/config.git rev-parse 'c8ddc8472f8efcadafc1ef53ca1d863415fddd5f^{tree}')\" = ee86c1ed9b947daa7323495324474abd78bd0ee3",
         "mkdir -p /home/docker/Lakka/sources/configtools && git -C /tmp/config.git archive --format=tar --prefix=config-c8ddc8472f8efcadafc1ef53ca1d863415fddd5f/ c8ddc8472f8efcadafc1ef53ca1d863415fddd5f | gzip -n > /home/docker/Lakka/sources/configtools/configtools-c8ddc8472f8efcadafc1ef53ca1d863415fddd5f.tar.gz",
         "echo regenerated > /home/docker/Lakka/sources/configtools/configtools-c8ddc8472f8efcadafc1ef53ca1d863415fddd5f.tar.gz.url && echo 6389d62e4e55554c764c2c0deb5b42767f34d7f274728c28355fedbaa337165b > /home/docker/Lakka/sources/configtools/configtools-c8ddc8472f8efcadafc1ef53ca1d863415fddd5f.tar.gz.sha256",
@@ -9087,6 +9087,11 @@
           "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.4.tar.bz2",
           "sha256": "f7554be1a56cdff468b58fc1c29b95b64864c590038dd309c7a978c7116908f7",
           "path": "/home/docker/Lakka/sources/alsa-lib/alsa-lib-1.2.4.tar.bz2"
+        },
+        {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.19.2/cmake-3.19.2.tar.gz",
+          "sha256": "e3e0fd3b23b7fb13e1a856581078e0776ffa2df4e9d3164039c36d3315e0c7f0",
+          "path": "/home/docker/Lakka/sources/cmake/cmake-3.19.2.tar.gz"
         }
       ]
     },
